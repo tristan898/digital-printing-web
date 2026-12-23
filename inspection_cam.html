@@ -36,7 +36,7 @@
       overflow-x: hidden;
     }
 
-    /* Header Clean dengan Judul Center di Tengah */
+    /* Header Clean dengan Judul Satu Baris Center */
     .header {
       position: sticky;
       top: 0;
@@ -54,52 +54,73 @@
     .header-left {
       display: flex;
       align-items: center;
-      z-index: 2;
+      z-index: 120;
     }
 
-    .back-btn {
-      width: 42px;
-      height: 42px;
+    /* Tombol Hamburger Clean → X */
+    .menu-btn {
+      width: 44px;
+      height: 44px;
       border-radius: 10px;
       background: var(--blue-light);
       border: 1.5px solid var(--blue);
-      color: var(--blue-dark);
-      text-decoration: none;
+      cursor: pointer;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      transition: all 0.2s ease;
-      flex-shrink: 0;
+      gap: 6px;
+      transition: background 0.2s ease;
     }
 
-    .back-btn:hover {
-      background: var(--blue);
-      color: #ffffff;
+    .menu-btn:hover {
+      background: #dbeafe;
     }
 
+    .menu-btn span {
+      display: block;
+      width: 22px;
+      height: 2.5px;
+      background-color: var(--blue-dark);
+      border-radius: 99px;
+      transition: transform 0.3s ease, opacity 0.2s ease;
+    }
+
+    .menu-btn.active span:nth-child(1) {
+      transform: translateY(8.5px) rotate(45deg);
+    }
+
+    .menu-btn.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-btn.active span:nth-child(3) {
+      transform: translateY(-8.5px) rotate(-45deg);
+    }
+
+    /* Judul Satu Baris Menyamping, Diperbesar & Center */
     .page-title {
       position: absolute;
       left: 50%;
       transform: translateX(-50%);
-      text-align: center;
-      line-height: 1.05;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
       white-space: nowrap;
       pointer-events: none;
+      letter-spacing: 1.2px;
     }
 
-    .page-title .top {
-      display: block;
-      font-size: clamp(16px, 2vw, 22px);
+    .page-title .light {
+      font-size: clamp(22px, 3vw, 38px);
       font-weight: 400;
       color: var(--black);
     }
 
-    .page-title .bottom {
-      display: block;
-      font-size: clamp(18px, 2.4vw, 28px);
+    .page-title .bold {
+      font-size: clamp(22px, 3vw, 38px);
       font-weight: 800;
       color: var(--blue);
-      letter-spacing: 0.5px;
     }
 
     .header-right {
@@ -127,6 +148,99 @@
       height: 74px;
       width: auto;
       object-fit: contain;
+    }
+
+    /* Sidebar Navigasi */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.38);
+      backdrop-filter: blur(2px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 105;
+    }
+
+    .overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: -300px;
+      width: 285px;
+      max-width: 82vw;
+      height: 100vh;
+      background-color: var(--surface);
+      border-right: 1.5px solid var(--black);
+      padding: 96px 24px 28px;
+      transition: left 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 110;
+      box-shadow: 8px 0 30px rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sidebar.active {
+      left: 0;
+    }
+
+    .sidebar-label {
+      color: #4b5563;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      padding-left: 6px;
+    }
+
+    .menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .pill-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 13px 18px;
+      background-color: var(--surface);
+      color: var(--black);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      border: 1.5px solid var(--black);
+      border-radius: 12px;
+      box-shadow: 0 3px 0 0 var(--blue);
+      transition: all 0.18s ease;
+    }
+
+    .pill-btn:hover {
+      background-color: var(--blue-light);
+      border-color: var(--blue);
+      color: var(--blue-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 0 0 var(--blue);
+    }
+
+    .pill-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 0 var(--blue);
+    }
+
+    .sidebar-footer {
+      color: #6b7280;
+      font-size: 12px;
+      text-align: center;
+      border-top: 1px solid #e5e7eb;
+      padding-top: 14px;
     }
 
     /* Main Container */
@@ -644,6 +758,15 @@
         display: none;
       }
 
+      .page-title {
+        gap: 6px;
+      }
+
+      .page-title .light,
+      .page-title .bold {
+        font-size: 19px;
+      }
+
       .logo {
         height: 50px;
       }
@@ -661,6 +784,17 @@
         height: 130px;
       }
     }
+
+    @media (max-width: 400px) {
+      .page-title .light,
+      .page-title .bold {
+        font-size: 16px;
+      }
+
+      .logo {
+        height: 44px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -668,17 +802,17 @@
   <!-- Header -->
   <header class="header">
     <div class="header-left">
-      <a href="index.html" class="back-btn" aria-label="Kembali ke Beranda" title="Kembali ke Beranda">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M19 12H5M12 19l-7-7 7-7"/>
-        </svg>
-      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Buka Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
     </div>
 
-    <div class="page-title">
-      <span class="top">Inspection</span>
-      <span class="bottom">CAM</span>
-    </div>
+    <h1 class="page-title">
+      <span class="light">INSPECTION</span>
+      <span class="bold">CAM</span>
+    </h1>
 
     <div class="header-right">
       <div class="live-clock">
@@ -688,6 +822,23 @@
       <img src="LOGO ROMAN (1).png" alt="Logo ROMAN" class="logo" />
     </div>
   </header>
+
+  <!-- Sidebar Navigasi -->
+  <div class="overlay" id="overlay"></div>
+  <nav class="sidebar" id="sidebar">
+    <div>
+      <p class="sidebar-label">Navigasi</p>
+      <div class="menu-list">
+        <a href="index.html" class="pill-btn">HOME</a>
+        <a href="inspection_cam.html" class="pill-btn">Inspection CAM</a>
+        <a href="history_cam.html" class="pill-btn">HISTORY CAM</a>
+        <a href="others.html" class="pill-btn">OTHERS</a>
+      </div>
+    </div>
+    <div class="sidebar-footer">
+      Digital Printing Maintenance System
+    </div>
+  </nav>
 
   <!-- Main Content -->
   <main class="main-content">
@@ -707,7 +858,7 @@
     <!-- Workspace 3 Kolom -->
     <section class="workspace-grid">
 
-      <!-- KOTAK KIRI: Data Hasil (Model List Clean dengan Garis Atas & Bawah) -->
+      <!-- KOTAK KIRI: Data Hasil -->
       <aside class="side-panel panel-left" aria-label="Data Hasil Inspeksi">
         <h2 class="panel-title">Data Hasil</h2>
         <ul class="clean-list">
@@ -892,6 +1043,20 @@
   </footer>
 
   <script>
+    // Sidebar Navigasi
+    const menuBtn = document.getElementById('menuBtn');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+
+    function toggleMenu() {
+      menuBtn.classList.toggle('active');
+      sidebar.classList.toggle('active');
+      overlay.classList.toggle('active');
+    }
+
+    menuBtn.addEventListener('click', toggleMenu);
+    overlay.addEventListener('click', toggleMenu);
+
     const AVAILABLE_SIZES = [
       '600 × 600 mm',
       '600 × 1200 mm',
