@@ -11,11 +11,9 @@
     :root {
       --blue-dark: #0f296b;
       --blue-primary: #1d4ed8;
-      --blue-accent: #3b82f6;
-      --cyan-accent: #06b6d4;
-      --bg-light: #f4f7fc;
+      --blue-soft: #eff6ff;
       --text-main: #0f172a;
-      --text-muted: #334155;
+      --text-muted: #475569;
     }
 
     * {
@@ -26,10 +24,7 @@
 
     body {
       font-family: 'Poppins', sans-serif;
-      background:
-        radial-gradient(circle at 15% 20%, rgba(59, 130, 246, 0.10), transparent 35%),
-        radial-gradient(circle at 85% 80%, rgba(6, 182, 212, 0.10), transparent 35%),
-        linear-gradient(180deg, #ffffff 0%, #f1f5fb 100%);
+      background-color: #f8fafc;
       color: var(--text-main);
       min-height: 100vh;
       display: flex;
@@ -37,20 +32,7 @@
       overflow-x: hidden;
     }
 
-    /* Decorative Blueprint Grid */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(29, 78, 216, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(29, 78, 216, 0.03) 1px, transparent 1px);
-      background-size: 40px 40px;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    /* Header */
+    /* Header Clean */
     .header {
       position: sticky;
       top: 0;
@@ -59,20 +41,19 @@
       align-items: center;
       justify-content: space-between;
       padding: 14px 40px;
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(29, 78, 216, 0.1);
-      box-shadow: 0 4px 20px rgba(15, 41, 107, 0.05);
+      background-color: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid #e2e8f0;
     }
 
-    /* Tombol Hamburger → Animasi ke X */
+    /* Tombol Hamburger Clean → X */
     .menu-btn {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      background: #eff6ff;
-      border: 1.5px solid rgba(29, 78, 216, 0.2);
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      background: var(--blue-soft);
+      border: 1px solid #dbeafe;
       cursor: pointer;
       display: flex;
       flex-direction: column;
@@ -80,40 +61,38 @@
       justify-content: center;
       gap: 6px;
       z-index: 120;
-      transition: all 0.25s ease;
+      transition: background 0.2s ease;
     }
 
     .menu-btn:hover {
       background: #dbeafe;
-      transform: scale(1.05);
     }
 
     .menu-btn span {
       display: block;
-      width: 24px;
-      height: 3px;
+      width: 22px;
+      height: 2.5px;
       background-color: var(--blue-dark);
       border-radius: 99px;
-      transition: transform 0.35s cubic-bezier(0.68, -0.55, 0.27, 1.55), opacity 0.2s ease;
+      transition: transform 0.3s ease, opacity 0.2s ease;
     }
 
     .menu-btn.active span:nth-child(1) {
-      transform: translateY(9px) rotate(45deg);
+      transform: translateY(8.5px) rotate(45deg);
     }
 
     .menu-btn.active span:nth-child(2) {
       opacity: 0;
-      transform: translateX(-10px);
     }
 
     .menu-btn.active span:nth-child(3) {
-      transform: translateY(-9px) rotate(-45deg);
+      transform: translateY(-8.5px) rotate(-45deg);
     }
 
     /* Judul Tengah */
     .title {
-      font-size: clamp(24px, 3.8vw, 48px);
-      letter-spacing: 2px;
+      font-size: clamp(22px, 3.5vw, 44px);
+      letter-spacing: 1.5px;
       text-align: center;
       position: absolute;
       left: 50%;
@@ -129,34 +108,25 @@
 
     .title .bold {
       font-weight: 800;
-      background: linear-gradient(135deg, var(--blue-dark), var(--blue-accent));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: var(--blue-primary);
     }
 
-    /* Logo ROMAN (Dibesarkan) */
+    /* Logo ROMAN */
     .logo {
-      height: 105px;
+      height: 92px;
       width: auto;
       object-fit: contain;
-      filter: drop-shadow(0 4px 10px rgba(15, 41, 107, 0.12));
-      transition: transform 0.3s ease;
     }
 
-    .logo:hover {
-      transform: scale(1.04);
-    }
-
-    /* Sidebar Navigasi Modern */
+    /* Sidebar Navigasi Clean */
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.45);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
+      background: rgba(15, 23, 42, 0.35);
+      backdrop-filter: blur(2px);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.3s ease;
+      transition: opacity 0.25s ease;
       z-index: 105;
     }
 
@@ -168,15 +138,16 @@
     .sidebar {
       position: fixed;
       top: 0;
-      left: -320px;
-      width: 300px;
+      left: -300px;
+      width: 285px;
       max-width: 82vw;
       height: 100vh;
-      background: linear-gradient(180deg, #0f296b 0%, #1e3a8a 100%);
-      padding: 100px 28px 32px;
-      transition: left 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      background-color: #ffffff;
+      border-right: 1px solid #e2e8f0;
+      padding: 96px 24px 28px;
+      transition: left 0.32s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 110;
-      box-shadow: 10px 0 35px rgba(15, 23, 42, 0.3);
+      box-shadow: 8px 0 30px rgba(15, 23, 42, 0.08);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -187,227 +158,116 @@
     }
 
     .sidebar-label {
-      color: rgba(255, 255, 255, 0.65);
-      font-size: 12px;
+      color: #64748b;
+      font-size: 11px;
       font-weight: 600;
-      letter-spacing: 2px;
+      letter-spacing: 1.8px;
       text-transform: uppercase;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       padding-left: 6px;
     }
 
     .menu-list {
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 14px;
     }
 
-    /* Tombol 3D Pill Rapih */
+    /* Tombol Menu Clean + Aksen Biru */
     .pill-btn {
-      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
       width: 100%;
-      padding: 14px 20px;
+      padding: 13px 18px;
       background-color: #ffffff;
-      color: #0f172a;
+      color: var(--text-main);
       text-decoration: none;
       font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      border: 2.5px solid #0f172a;
-      border-radius: 999px;
-      box-shadow: 0 7px 0 0 #3b82f6, 0 7px 0 2.5px #0f172a;
-      opacity: 0;
-      transform: translateX(-25px);
-      transition:
-        transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.15s ease,
-        opacity 0.3s ease,
-        background-color 0.2s ease;
+      font-weight: 600;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      box-shadow: 0 3px 0 0 var(--blue-primary);
+      transition: all 0.18s ease;
     }
-
-    .sidebar.active .pill-btn {
-      opacity: 1;
-      transform: translateX(0);
-    }
-
-    .sidebar.active .pill-btn:nth-child(1) { transition-delay: 0.08s; }
-    .sidebar.active .pill-btn:nth-child(2) { transition-delay: 0.16s; }
-    .sidebar.active .pill-btn:nth-child(3) { transition-delay: 0.24s; }
 
     .pill-btn:hover {
-      background-color: #eff6ff;
-      transform: translateY(-3px) !important;
-      box-shadow: 0 10px 0 0 #2563eb, 0 10px 0 2.5px #0f172a;
+      background-color: var(--blue-soft);
+      border-color: var(--blue-primary);
+      color: var(--blue-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 0 0 var(--blue-primary);
     }
 
     .pill-btn:active {
-      transform: translateY(5px) !important;
-      box-shadow: 0 2px 0 0 #2563eb, 0 2px 0 2.5px #0f172a;
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 0 var(--blue-primary);
     }
 
     .sidebar-footer {
-      color: rgba(255, 255, 255, 0.55);
+      color: #94a3b8;
       font-size: 12px;
       text-align: center;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-      padding-top: 16px;
+      border-top: 1px solid #f1f5f9;
+      padding-top: 14px;
     }
 
-    /* Konten Utama */
+    /* Konten Utama Clean */
     .main-content {
-      position: relative;
-      z-index: 1;
       flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 36px 24px 56px;
+      padding: 40px 24px 60px;
       text-align: center;
     }
 
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #eff6ff;
-      color: var(--blue-primary);
-      border: 1px solid rgba(29, 78, 216, 0.2);
-      padding: 6px 16px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      margin-bottom: 24px;
-      animation: fadeUp 0.7s ease both;
-    }
-
-    .badge-dot {
-      width: 8px;
-      height: 8px;
-      background: #10b981;
-      border-radius: 50%;
-      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
-      animation: pulse 2s infinite;
-    }
-
-    /* Wrapper Mesin dengan Animasi Floating */
     .machine-wrapper {
-      position: relative;
-      max-width: 920px;
       width: 100%;
+      max-width: 860px;
       display: flex;
-      flex-direction: column;
       justify-content: center;
       align-items: center;
       margin-bottom: 32px;
-      animation: fadeUp 0.85s ease 0.12s both;
+      animation: fadeUp 0.7s ease both;
     }
 
     .machine-img {
       width: 100%;
-      max-width: 800px;
+      max-width: 780px;
       height: auto;
       object-fit: contain;
-      filter: drop-shadow(0 18px 28px rgba(15, 41, 107, 0.16));
-      animation: floatMachine 4.5s ease-in-out infinite;
-    }
-
-    .ground-shadow {
-      width: 68%;
-      height: 18px;
-      background: radial-gradient(ellipse at center, rgba(15, 41, 107, 0.22) 0%, transparent 72%);
-      border-radius: 50%;
-      margin-top: -6px;
-      animation: shadowScale 4.5s ease-in-out infinite;
-    }
-
-    .accent-dot {
-      width: 18px;
-      height: 18px;
-      background: linear-gradient(135deg, var(--cyan-accent), var(--blue-accent));
-      border-radius: 50%;
-      position: absolute;
-      right: 5%;
-      bottom: 24%;
-      box-shadow: 0 0 20px rgba(6, 182, 212, 0.55);
-      animation: pulse 2.4s infinite;
-    }
-
-    /* Card Deskripsi Profesional */
-    .desc-card {
-      max-width: 760px;
-      width: 100%;
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(29, 78, 216, 0.12);
-      border-radius: 20px;
-      padding: 24px 32px;
-      box-shadow: 0 12px 32px rgba(15, 41, 107, 0.06);
-      animation: fadeUp 0.9s ease 0.25s both;
+      filter: drop-shadow(0 16px 24px rgba(15, 41, 107, 0.10));
     }
 
     .description {
+      max-width: 680px;
       font-size: clamp(14px, 1.35vw, 17px);
       line-height: 1.75;
       color: var(--text-muted);
       font-weight: 400;
+      animation: fadeUp 0.8s ease 0.15s both;
     }
 
     /* Footer */
     .footer {
-      position: relative;
-      z-index: 1;
       text-align: center;
-      padding: 16px 20px;
+      padding: 18px 20px;
       font-size: 12px;
-      color: #64748b;
+      color: #94a3b8;
+      border-top: 1px solid #e2e8f0;
+      background-color: #ffffff;
     }
 
-    /* Keyframes */
     @keyframes fadeUp {
       from {
         opacity: 0;
-        transform: translateY(22px);
+        transform: translateY(16px);
       }
       to {
         opacity: 1;
         transform: translateY(0);
-      }
-    }
-
-    @keyframes floatMachine {
-      0%, 100% {
-        transform: translateY(0);
-      }
-      50% {
-        transform: translateY(-10px);
-      }
-    }
-
-    @keyframes shadowScale {
-      0%, 100% {
-        transform: scaleX(1);
-        opacity: 0.9;
-      }
-      50% {
-        transform: scaleX(0.92);
-        opacity: 0.6;
-      }
-    }
-
-    @keyframes pulse {
-      0%, 100% {
-        transform: scale(1);
-        opacity: 1;
-      }
-      50% {
-        transform: scale(1.18);
-        opacity: 0.75;
       }
     }
 
@@ -428,29 +288,11 @@
       }
 
       .logo {
-        height: 64px;
+        height: 60px;
       }
 
       .main-content {
         padding: 28px 16px 40px;
-      }
-
-      .badge {
-        font-size: 10px;
-        padding: 5px 12px;
-        margin-bottom: 18px;
-      }
-
-      .accent-dot {
-        width: 12px;
-        height: 12px;
-        right: 2%;
-        bottom: 22%;
-      }
-
-      .desc-card {
-        padding: 18px 20px;
-        border-radius: 16px;
       }
     }
 
@@ -460,7 +302,7 @@
       }
 
       .logo {
-        height: 54px;
+        height: 50px;
       }
     }
   </style>
@@ -479,14 +321,14 @@
       <span class="light">DIGITAL</span> <span class="bold">PRINTING</span>
     </h1>
 
-    <img src="LOGO ROMAN.png" alt="Logo ROMAN" class="logo" />
+    <img src="LOGO ROMAN (1).png" alt="Logo ROMAN" class="logo" />
   </header>
 
   <!-- Sidebar Menu -->
   <div class="overlay" id="overlay"></div>
   <nav class="sidebar" id="sidebar">
     <div>
-      <p class="sidebar-label">Navigasi Utama</p>
+      <p class="sidebar-label">Navigasi</p>
       <div class="menu-list">
         <a href="inspection_cam.html" class="pill-btn">Inspection CAM</a>
         <a href="history_cam.html" class="pill-btn">HISTORY CAM</a>
@@ -500,23 +342,14 @@
 
   <!-- Main Content -->
   <main class="main-content">
-    <div class="badge">
-      <span class="badge-dot"></span>
-      Maintenance Monitoring System
-    </div>
-
     <div class="machine-wrapper">
-      <img src="MESIN DP.png" alt="Mesin Digital Printing SACMI DHD708" class="machine-img" />
-      <div class="ground-shadow"></div>
-      <div class="accent-dot"></div>
+      <img src="MESIN DP (1).png" alt="Mesin Digital Printing SACMI DHD708" class="machine-img" />
     </div>
 
-    <div class="desc-card">
-      <p class="description">
-        Sistem berbasis web untuk mendukung kegiatan maintenance mesin digital printing
-        melalui pengelolaan data mesin, monitoring pekerjaan, dan pencatatan riwayat perawatan.
-      </p>
-    </div>
+    <p class="description">
+      Sistem berbasis web untuk mendukung kegiatan maintenance mesin digital printing
+      melalui pengelolaan data mesin, monitoring pekerjaan, dan pencatatan riwayat perawatan.
+    </p>
   </main>
 
   <footer class="footer">
