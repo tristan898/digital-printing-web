@@ -751,7 +751,7 @@
       <div class="info-item">
         <span class="info-label">Ukuran</span>
         <span class="info-value" id="detectedSize">600 x 600 mm</span>
-        <span class="info-sub" id="targetSizeHint">Target: 600 x 600 mm</span>
+        <span class="info-sub" id="targetSizeHint"></span>
       </div>
 
       <div class="info-item">
@@ -768,9 +768,9 @@
       <div class="info-item">
         <span class="info-label">Jumlah OK / NG</span>
         <div class="count-row">
-          <span class="count-ok" id="countOk">0 OK</span>
+          <span class="count-ok" id="countOk">0 </span>
           <span class="count-sep">/</span>
-          <span class="count-ng" id="countNg">0 NG</span>
+          <span class="count-ng" id="countNg">0 </span>
         </div>
         <span class="info-sub" id="modelHint">Model: YOLOv8s</span>
       </div>
@@ -794,7 +794,7 @@
             <option value="300 x 600 mm">300 x 600 mm</option>
             <option value="800 x 800 mm">800 x 800 mm</option>
           </select>
-          <span class="field-hint">Jika ukuran yang terbaca kamera di luar target ini, alarm aktif (UP NORMAL / NG).</span>
+          <span class="field-hint"></span>
         </div>
 
         <div class="field">
@@ -803,16 +803,16 @@
             <span id="confValueLabel">85%</span>
           </label>
           <input type="range" id="paramConf" min="50" max="99" step="1" value="85" />
-          <span class="field-hint">Batas minimal tingkat keyakinan deteksi objek AI.</span>
+          <span class="field-hint"></span>
         </div>
 
         <div class="field">
           <label for="paramModel">3. Model AI</label>
           <select id="paramModel">
-            <option value="YOLOv8n">YOLOv8n (Fast)</option>
-            <option value="YOLOv8s" selected>YOLOv8s (Balanced)</option>
-            <option value="YOLOv11m">YOLOv11m (High Accuracy)</option>
-            <option value="CeramicNet-v2">CeramicNet-v2 (Custom)</option>
+            <option value="YOLOv8n">MODEL V1</option>
+            <option value="YOLOv8s" selected>MODEL V2</option>
+            <option value="YOLOv11m">MODEL V3</option>
+            <option value="CeramicNet-v2">MODEL V4</option>
           </select>
         </div>
       </div>
@@ -824,7 +824,7 @@
   </div>
 
   <footer class="footer">
-    &copy; 2026 Digital Printing Maintenance &bull; Inspection CAM (SACMI DHD708)
+    &copy; Digital Printing Maintenance &bull; Inspection CAM 
   </footer>
 
   <script>
