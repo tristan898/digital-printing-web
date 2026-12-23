@@ -134,7 +134,7 @@
       gap: 22px;
     }
 
-    /* Baris AUTO SCANNING (Center, Hitam Polos, Tanpa Titik) */
+    /* Baris AUTO SCANNING (Center, Hitam Polos) + Icon Setting di Kanan */
     .top-bar {
       position: relative;
       display: flex;
@@ -156,23 +156,30 @@
       text-align: center;
     }
 
-    select.tile-select {
+    .settings-btn {
       position: absolute;
-      right: 18px;
-      font-family: 'Poppins', sans-serif;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--black);
-      padding: 7px 12px;
-      border-radius: 8px;
+      right: 16px;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
       border: 1.5px solid var(--black);
       background: var(--surface);
+      color: var(--black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
+      transition: all 0.2s ease;
     }
 
-    select.tile-select:focus {
-      outline: none;
-      border-color: var(--blue);
+    .settings-btn:hover {
+      background: var(--black);
+      color: #ffffff;
+    }
+
+    .settings-btn svg {
+      width: 20px;
+      height: 20px;
     }
 
     /* Area Visual Inspeksi (Konveyor + Viewfinder) */
@@ -267,29 +274,41 @@
 
     .camera-frame.is-ng {
       border-color: var(--black);
-      box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.14);
+      box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.16);
     }
 
     .sim-tile {
       position: absolute;
-      width: 130px;
-      height: 130px;
+      width: 146px;
+      height: 146px;
       border-radius: 8px;
       background: var(--blue-light);
       border: 2.5px solid var(--blue);
       display: none;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 14px;
+      gap: 4px;
       font-weight: 800;
-      letter-spacing: 0.8px;
       color: var(--blue-dark);
       z-index: 2;
+      text-align: center;
+      padding: 8px;
+    }
+
+    .sim-tile .tile-res {
+      font-size: 15px;
+      letter-spacing: 0.6px;
+    }
+
+    .sim-tile .tile-dim {
+      font-size: 11px;
+      font-weight: 600;
     }
 
     .sim-tile.pass {
       display: flex;
-      animation: tilePass 1.8s linear forwards;
+      animation: tilePass 1.9s linear forwards;
     }
 
     .sim-tile.defect {
@@ -299,8 +318,8 @@
     }
 
     @keyframes tilePass {
-      0% { left: -150px; }
-      50% { left: calc(50% - 65px); }
+      0% { left: -165px; }
+      50% { left: calc(50% - 73px); }
       100% { left: calc(100% + 20px); }
     }
 
@@ -353,7 +372,7 @@
       white-space: nowrap;
     }
 
-    /* Main Status Bar (3 Kolom) */
+    /* Main Status Bar (3 Kolom: Ukuran | Ceramic Status | Jumlah OK / NG) */
     .status-bar {
       width: 100%;
       background-color: var(--surface);
@@ -371,7 +390,7 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 4px;
+      gap: 6px;
     }
 
     .info-label {
@@ -386,19 +405,26 @@
       font-size: clamp(16px, 1.8vw, 22px);
       font-weight: 700;
       color: var(--black);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .info-sub {
+      font-size: 11px;
+      font-weight: 500;
+      color: #4b5563;
     }
 
     .status-with-bell {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .badge-status {
-      padding: 5px 18px;
+      padding: 5px 16px;
       border-radius: 8px;
-      font-size: clamp(15px, 1.6vw, 19px);
+      font-size: clamp(14px, 1.5vw, 17px);
       font-weight: 800;
       letter-spacing: 0.6px;
       border: 1.5px solid var(--black);
@@ -417,8 +443,8 @@
     }
 
     .bell-icon {
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       color: var(--blue);
     }
 
@@ -433,6 +459,175 @@
       25% { transform: rotate(16deg); }
       50% { transform: rotate(-16deg); }
       75% { transform: rotate(10deg); }
+    }
+
+    .count-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: clamp(17px, 1.9vw, 22px);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .count-ok {
+      color: var(--blue);
+    }
+
+    .count-sep {
+      color: #9ca3af;
+      font-weight: 400;
+    }
+
+    .count-ng {
+      color: var(--black);
+    }
+
+    /* Modal Settings Parameter */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 16px;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 2px solid var(--black);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.22);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 22px;
+      border-bottom: 1.5px solid var(--black);
+      background: var(--blue-light);
+    }
+
+    .modal-header h2 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--black);
+      letter-spacing: 0.4px;
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1.5px solid var(--black);
+      background: var(--surface);
+      color: var(--black);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      background: var(--black);
+      color: #ffffff;
+    }
+
+    .modal-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--black);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .field select,
+    .field input[type="range"] {
+      width: 100%;
+    }
+
+    .field select {
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--black);
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--black);
+      background: var(--surface);
+    }
+
+    .field input[type="range"] {
+      accent-color: var(--blue);
+      cursor: pointer;
+    }
+
+    .field-hint {
+      font-size: 11px;
+      color: #4b5563;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      padding: 14px 22px;
+      border-top: 1.5px solid var(--border);
+      background: var(--bg);
+    }
+
+    .btn-modal {
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 18px;
+      border-radius: 10px;
+      border: 1.5px solid var(--black);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-cancel {
+      background: var(--surface);
+      color: var(--black);
+    }
+
+    .btn-save {
+      background: var(--blue);
+      color: #ffffff;
+      border-color: var(--blue);
+    }
+
+    .btn-save:hover {
+      background: var(--blue-dark);
     }
 
     /* Footer */
@@ -463,26 +658,17 @@
         padding: 18px 14px 32px;
       }
 
-      .top-bar {
-        flex-direction: column;
-        gap: 10px;
-      }
-
-      select.tile-select {
-        position: static;
-      }
-
       .conveyor-stage {
         gap: 10px;
       }
 
       .status-bar {
         grid-template-columns: 1fr;
-        gap: 14px;
+        gap: 16px;
       }
 
       .info-item:not(:last-child) {
-        padding-bottom: 12px;
+        padding-bottom: 14px;
         border-bottom: 1px solid #e5e7eb;
       }
     }
@@ -516,16 +702,16 @@
   <!-- Main Content -->
   <main class="main-content">
 
-    <!-- AUTO SCANNING di Tengah (Hitam Polos, Tanpa Titik) -->
+    <!-- AUTO SCANNING di Tengah + Icon Setting Hitam di Kanan -->
     <section class="top-bar" aria-label="Status Sistem">
       <span class="auto-label">AUTO SCANNING</span>
 
-      <select class="tile-select" id="tileSizeSelect" aria-label="Pilih Ukuran Keramik">
-        <option value="600 x 600 mm">600 x 600 mm</option>
-        <option value="600 x 1200 mm">600 x 1200 mm</option>
-        <option value="300 x 600 mm">300 x 600 mm</option>
-        <option value="800 x 800 mm">800 x 800 mm</option>
-      </select>
+      <button class="settings-btn" id="openSettings" aria-label="Setting Parameter" title="Setting Parameter">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
     </section>
 
     <!-- Area Visual Inspeksi -->
@@ -540,8 +726,11 @@
         </div>
 
         <div class="camera-frame is-ok" id="cameraFrame">
-          <span class="cam-overlay-label">CAM-01</span>
-          <div class="sim-tile" id="simTile">OK</div>
+          <span class="cam-overlay-label" id="camOverlayLabel">CAM-01 • YOLOv8s</span>
+          <div class="sim-tile" id="simTile">
+            <span class="tile-res" id="simTileRes">OK</span>
+            <span class="tile-dim" id="simTileDim">600 x 600</span>
+          </div>
           <span class="corner tl"></span>
           <span class="corner tr"></span>
           <span class="corner bl"></span>
@@ -557,45 +746,133 @@
       </div>
     </section>
 
-    <!-- Status Bar Utama -->
-    <section class="status-bar" aria-label="Status Inspeksi Keramik">
+    <!-- Status Bar Bawah: Ukuran | Ceramic Status | Jumlah OK / NG -->
+    <section class="status-bar" aria-label="Hasil Pembacaan Kamera">
       <div class="info-item">
-        <span class="info-label">Size Tile</span>
-        <span class="info-value" id="tileSizeDisplay">600 x 600 mm</span>
+        <span class="info-label">Ukuran</span>
+        <span class="info-value" id="detectedSize">600 x 600 mm</span>
+        <span class="info-sub" id="targetSizeHint">Target: 600 x 600 mm</span>
       </div>
 
       <div class="info-item">
-        <span class="info-label">Ceramic Form</span>
-        <span class="info-value" id="ceramicForm">NORMAL</span>
-      </div>
-
-      <div class="info-item">
-        <span class="info-label">Status</span>
+        <span class="info-label">Ceramic Status</span>
         <div class="status-with-bell">
-          <span class="badge-status ok" id="statusBadge">OK</span>
+          <span class="badge-status ok" id="ceramicStatusBadge">NORMAL</span>
           <svg class="bell-icon" id="bellIcon" viewBox="0 0 24 24" fill="currentColor" aria-label="Alarm Notifikasi">
             <path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm6.36-5.29L17 15.35V11a5 5 0 0 0-4-4.9V5a1 1 0 1 0-2 0v1.1A5 5 0 0 0 7 11v4.35l-1.36 1.36A1 1 0 0 0 6.35 18.4h11.3a1 1 0 0 0 .71-1.69z"/>
           </svg>
         </div>
+        <span class="info-sub" id="confHint">Conf: 85%</span>
+      </div>
+
+      <div class="info-item">
+        <span class="info-label">Jumlah OK / NG</span>
+        <div class="count-row">
+          <span class="count-ok" id="countOk">0 OK</span>
+          <span class="count-sep">/</span>
+          <span class="count-ng" id="countNg">0 NG</span>
+        </div>
+        <span class="info-sub" id="modelHint">Model: YOLOv8s</span>
       </div>
     </section>
 
   </main>
+
+  <!-- Modal Setting Parameter -->
+  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Setting Parameter</h2>
+        <button class="modal-close" id="closeSettings" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label for="paramSize">1. Target Ukuran</label>
+          <select id="paramSize">
+            <option value="600 x 600 mm">600 x 600 mm</option>
+            <option value="600 x 1200 mm">600 x 1200 mm</option>
+            <option value="300 x 600 mm">300 x 600 mm</option>
+            <option value="800 x 800 mm">800 x 800 mm</option>
+          </select>
+          <span class="field-hint">Jika ukuran yang terbaca kamera di luar target ini, alarm aktif (UP NORMAL / NG).</span>
+        </div>
+
+        <div class="field">
+          <label for="paramConf">
+            <span>2. Detection Confidence</span>
+            <span id="confValueLabel">85%</span>
+          </label>
+          <input type="range" id="paramConf" min="50" max="99" step="1" value="85" />
+          <span class="field-hint">Batas minimal tingkat keyakinan deteksi objek AI.</span>
+        </div>
+
+        <div class="field">
+          <label for="paramModel">3. Model AI</label>
+          <select id="paramModel">
+            <option value="YOLOv8n">YOLOv8n (Fast)</option>
+            <option value="YOLOv8s" selected>YOLOv8s (Balanced)</option>
+            <option value="YOLOv11m">YOLOv11m (High Accuracy)</option>
+            <option value="CeramicNet-v2">CeramicNet-v2 (Custom)</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-modal btn-cancel" id="cancelSettings">Batal</button>
+        <button class="btn-modal btn-save" id="saveSettings">Simpan</button>
+      </div>
+    </div>
+  </div>
 
   <footer class="footer">
     &copy; 2026 Digital Printing Maintenance &bull; Inspection CAM (SACMI DHD708)
   </footer>
 
   <script>
+    const AVAILABLE_SIZES = [
+      '600 x 600 mm',
+      '600 x 1200 mm',
+      '300 x 600 mm',
+      '800 x 800 mm'
+    ];
+
+    // Default Parameter
+    let config = {
+      targetSize: '600 x 600 mm',
+      confidence: 85,
+      model: 'YOLOv8s'
+    };
+
+    let totalOk = 0;
+    let totalNg = 0;
+
+    // Elements
     const liveDate = document.getElementById('liveDate');
     const liveTime = document.getElementById('liveTime');
-    const tileSizeSelect = document.getElementById('tileSizeSelect');
-    const tileSizeDisplay = document.getElementById('tileSizeDisplay');
     const cameraFrame = document.getElementById('cameraFrame');
+    const camOverlayLabel = document.getElementById('camOverlayLabel');
     const simTile = document.getElementById('simTile');
-    const ceramicForm = document.getElementById('ceramicForm');
-    const statusBadge = document.getElementById('statusBadge');
+    const simTileRes = document.getElementById('simTileRes');
+    const simTileDim = document.getElementById('simTileDim');
+
+    const detectedSizeEl = document.getElementById('detectedSize');
+    const targetSizeHint = document.getElementById('targetSizeHint');
+    const ceramicStatusBadge = document.getElementById('ceramicStatusBadge');
     const bellIcon = document.getElementById('bellIcon');
+    const confHint = document.getElementById('confHint');
+    const countOkEl = document.getElementById('countOk');
+    const countNgEl = document.getElementById('countNg');
+    const modelHint = document.getElementById('modelHint');
+
+    // Modal Elements
+    const settingsModal = document.getElementById('settingsModal');
+    const openSettings = document.getElementById('openSettings');
+    const closeSettings = document.getElementById('closeSettings');
+    const cancelSettings = document.getElementById('cancelSettings');
+    const saveSettings = document.getElementById('saveSettings');
+    const paramSize = document.getElementById('paramSize');
+    const paramConf = document.getElementById('paramConf');
+    const confValueLabel = document.getElementById('confValueLabel');
+    const paramModel = document.getElementById('paramModel');
 
     // Jam Real-Time
     function updateClock() {
@@ -606,43 +883,94 @@
     setInterval(updateClock, 1000);
     updateClock();
 
-    // Update Size Tile
-    tileSizeSelect.addEventListener('change', () => {
-      tileSizeDisplay.textContent = tileSizeSelect.value;
+    // Update UI hint sesuai parameter
+    function applyConfigToUI() {
+      targetSizeHint.textContent = `Target: ${config.targetSize}`;
+      confHint.textContent = `Conf: ${config.confidence}%`;
+      modelHint.textContent = `Model: ${config.model}`;
+      camOverlayLabel.textContent = `CAM-01 • ${config.model}`;
+    }
+
+    // Buka/Tutup Modal Settings
+    openSettings.addEventListener('click', () => {
+      paramSize.value = config.targetSize;
+      paramConf.value = config.confidence;
+      confValueLabel.textContent = `${config.confidence}%`;
+      paramModel.value = config.model;
+      settingsModal.classList.add('active');
     });
 
-    // Update Hasil Inspeksi Otomatis
-    function runAutoInspection() {
-      const isOk = Math.random() > 0.18;
-      const status = isOk ? 'OK' : 'NG';
+    paramConf.addEventListener('input', () => {
+      confValueLabel.textContent = `${paramConf.value}%`;
+    });
 
+    function closeModal() {
+      settingsModal.classList.remove('active');
+    }
+
+    closeSettings.addEventListener('click', closeModal);
+    cancelSettings.addEventListener('click', closeModal);
+    settingsModal.addEventListener('click', (e) => {
+      if (e.target === settingsModal) closeModal();
+    });
+
+    saveSettings.addEventListener('click', () => {
+      config.targetSize = paramSize.value;
+      config.confidence = Number(paramConf.value);
+      config.model = paramModel.value;
+      applyConfigToUI();
+      closeModal();
+    });
+
+    // Simulasi Pembacaan Kamera (Ukuran + Status)
+    function runAutoInspection() {
+      // 80% membaca sesuai target, 20% membaca ukuran di luar target
+      const isMatch = Math.random() > 0.2;
+      let readSize = config.targetSize;
+
+      if (!isMatch) {
+        const others = AVAILABLE_SIZES.filter((s) => s !== config.targetSize);
+        readSize = others[Math.floor(Math.random() * others.length)];
+      }
+
+      const isOk = readSize === config.targetSize;
+
+      // Update animasi keramik di dalam viewfinder
       simTile.className = 'sim-tile';
       void simTile.offsetWidth;
-      simTile.textContent = status;
+      simTileRes.textContent = isOk ? 'OK' : 'NG';
+      simTileDim.textContent = readSize.replace(' mm', '');
       simTile.classList.add('pass');
       if (!isOk) simTile.classList.add('defect');
 
+      // Update panel bawah
+      detectedSizeEl.textContent = readSize;
+
       if (isOk) {
+        totalOk++;
         cameraFrame.classList.remove('is-ng');
         cameraFrame.classList.add('is-ok');
-        ceramicForm.textContent = 'NORMAL';
-        ceramicForm.style.color = '#1d4ed8';
-        statusBadge.textContent = 'OK';
-        statusBadge.className = 'badge-status ok';
+        ceramicStatusBadge.textContent = 'NORMAL';
+        ceramicStatusBadge.className = 'badge-status ok';
         bellIcon.classList.remove('alarm-active');
+        detectedSizeEl.style.color = '#1d4ed8';
       } else {
+        totalNg++;
         cameraFrame.classList.remove('is-ok');
         cameraFrame.classList.add('is-ng');
-        ceramicForm.textContent = 'UP NORMAL';
-        ceramicForm.style.color = '#000000';
-        statusBadge.textContent = 'NG';
-        statusBadge.className = 'badge-status ng';
+        ceramicStatusBadge.textContent = 'UP NORMAL';
+        ceramicStatusBadge.className = 'badge-status ng';
         bellIcon.classList.add('alarm-active');
+        detectedSizeEl.style.color = '#000000';
       }
+
+      countOkEl.textContent = `${totalOk} OK`;
+      countNgEl.textContent = `${totalNg} NG`;
     }
 
+    applyConfigToUI();
     runAutoInspection();
-    setInterval(runAutoInspection, 2400);
+    setInterval(runAutoInspection, 2500);
   </script>
 </body>
 </html>
