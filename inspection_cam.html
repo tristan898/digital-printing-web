@@ -137,7 +137,7 @@
       gap: 22px;
     }
 
-    /* Top Control Toolbar */
+    /* Top Status Bar (Hanya Indikator Live & Pilihan Ukuran) */
     .toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -147,15 +147,8 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 12px 18px;
+      padding: 12px 20px;
       box-shadow: 0 4px 14px rgba(15, 41, 107, 0.04);
-    }
-
-    .toolbar-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
     }
 
     .sys-pill {
@@ -166,12 +159,7 @@
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.5px;
-      background: #f1f5f9;
-      color: var(--text-muted);
-    }
-
-    .sys-pill.running {
+      letter-spacing: 0.6px;
       background: var(--ok-bg);
       color: var(--ok-color);
     }
@@ -180,17 +168,13 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #94a3b8;
-    }
-
-    .sys-pill.running .sys-dot {
       background: var(--ok-color);
       animation: pulseDot 1.4s infinite;
     }
 
     @keyframes pulseDot {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.5; transform: scale(1.25); }
+      50% { opacity: 0.45; transform: scale(1.25); }
     }
 
     select.tile-select {
@@ -205,61 +189,17 @@
       cursor: pointer;
     }
 
-    .btn {
-      font-family: 'Poppins', sans-serif;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 8px 14px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border);
-      background: #ffffff;
-      color: var(--text-main);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.2s ease;
-    }
-
-    .btn:hover {
-      border-color: var(--blue-primary);
-      color: var(--blue-primary);
-    }
-
-    .btn-primary {
-      background: var(--blue-primary);
-      color: #ffffff;
-      border-color: var(--blue-primary);
-    }
-
-    .btn-primary:hover {
-      background: var(--blue-dark);
-      color: #ffffff;
-      border-color: var(--blue-dark);
-    }
-
-    .btn-danger {
-      background: var(--ng-bg);
-      color: var(--ng-color);
-      border-color: #fecaca;
-    }
-
-    .btn-danger:hover {
-      background: #fecaca;
-      color: #991b1b;
-    }
-
     /* Area Visual Inspeksi (Konveyor + Viewfinder) */
     .inspection-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 36px 24px;
+      padding: 40px 24px;
       box-shadow: 0 8px 24px rgba(15, 41, 107, 0.05);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 18px;
+      justify-content: center;
       position: relative;
       overflow: hidden;
     }
@@ -290,9 +230,6 @@
       );
       z-index: 0;
       opacity: 0.9;
-    }
-
-    .conveyor-track.moving {
       animation: trackMove 0.8s linear infinite;
     }
 
@@ -304,17 +241,13 @@
     .flow-arrow {
       position: relative;
       z-index: 2;
-      color: #94a3b8;
+      color: var(--blue-primary);
       display: flex;
       align-items: center;
-      background: rgba(248, 250, 252, 0.9);
+      background: rgba(248, 250, 252, 0.92);
       padding: 8px;
       border-radius: 12px;
       border: 1px solid var(--border);
-    }
-
-    .flow-arrow.active {
-      color: var(--blue-primary);
       animation: arrowPulse 1.2s ease-in-out infinite;
     }
 
@@ -341,8 +274,8 @@
       justify-content: center;
       box-shadow: 0 16px 36px rgba(15, 23, 42, 0.16);
       overflow: hidden;
-      border: 3px solid #cbd5e1;
-      transition: border-color 0.25s ease;
+      border: 3px solid var(--ok-color);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .camera-frame.is-ok {
@@ -354,42 +287,21 @@
       box-shadow: 0 0 0 6px rgba(220, 38, 38, 0.16), 0 16px 36px rgba(220, 38, 38, 0.2);
     }
 
-    #webcamVideo {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: none;
-    }
-
-    .cam-placeholder {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      color: rgba(255, 255, 255, 0.65);
-      font-size: 12px;
-      text-align: center;
-      padding: 16px;
-    }
-
     .sim-tile {
       position: absolute;
-      width: 130px;
-      height: 130px;
+      width: 132px;
+      height: 132px;
       border-radius: 10px;
       background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
       border: 2px solid #cbd5e1;
       display: none;
       align-items: center;
       justify-content: center;
-      font-size: 12px;
-      font-weight: 700;
-      color: #475569;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #334155;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
       z-index: 2;
     }
 
@@ -406,7 +318,7 @@
 
     @keyframes tilePass {
       0% { left: -150px; }
-      50% { left: calc(50% - 65px); }
+      50% { left: calc(50% - 66px); }
       100% { left: calc(100% + 20px); }
     }
 
@@ -433,13 +345,9 @@
       height: 3px;
       background: linear-gradient(90deg, transparent, #38bdf8, transparent);
       z-index: 4;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .camera-frame.scanning .scan-beam {
       opacity: 0.9;
       animation: beamSweep 1.8s ease-in-out infinite;
+      pointer-events: none;
     }
 
     @keyframes beamSweep {
@@ -454,7 +362,7 @@
       left: 50%;
       transform: translateX(-50%);
       z-index: 5;
-      background: rgba(15, 23, 42, 0.72);
+      background: rgba(15, 23, 42, 0.78);
       color: #e2e8f0;
       font-size: 10px;
       font-weight: 600;
@@ -616,53 +524,35 @@
   <!-- Main Content -->
   <main class="main-content">
 
-    <!-- Control Toolbar -->
-    <section class="toolbar" aria-label="Kontrol Inspeksi">
-      <div class="toolbar-group">
-        <span class="sys-pill" id="sysPill">
-          <span class="sys-dot"></span>
-          <span id="sysStatusText">STANDBY</span>
-        </span>
+    <!-- Status Auto Live & Ukuran Tile -->
+    <section class="toolbar" aria-label="Status Sistem">
+      <span class="sys-pill">
+        <span class="sys-dot"></span>
+        <span>AUTO SCANNING</span>
+      </span>
 
-        <select class="tile-select" id="tileSizeSelect" aria-label="Pilih Ukuran Keramik">
-          <option value="600 x 600 mm">600 x 600 mm</option>
-          <option value="600 x 1200 mm">600 x 1200 mm</option>
-          <option value="300 x 600 mm">300 x 600 mm</option>
-          <option value="800 x 800 mm">800 x 800 mm</option>
-        </select>
-      </div>
-
-      <div class="toolbar-group">
-        <button class="btn btn-primary" id="btnToggleAuto">Mulai Auto Scan</button>
-        <button class="btn" id="btnCamera">Aktifkan Kamera</button>
-        <button class="btn" id="btnMute">Suara Alarm: ON</button>
-        <button class="btn" id="btnManualOk">Test OK</button>
-        <button class="btn btn-danger" id="btnManualNg">Test NG</button>
-      </div>
+      <select class="tile-select" id="tileSizeSelect" aria-label="Pilih Ukuran Keramik">
+        <option value="600 x 600 mm">600 x 600 mm</option>
+        <option value="600 x 1200 mm">600 x 1200 mm</option>
+        <option value="300 x 600 mm">300 x 600 mm</option>
+        <option value="800 x 800 mm">800 x 800 mm</option>
+      </select>
     </section>
 
     <!-- Area Visual Inspeksi -->
     <section class="inspection-card" aria-label="Area Inspeksi Kamera">
       <div class="conveyor-stage">
-        <div class="conveyor-track" id="conveyorTrack"></div>
+        <div class="conveyor-track"></div>
 
-        <div class="flow-arrow" id="arrowLeft" aria-hidden="true">
+        <div class="flow-arrow" aria-hidden="true">
           <svg viewBox="0 0 64 40" fill="currentColor">
             <path d="M4 14h34V5l22 15-22 15v-9H4V14z"/>
           </svg>
         </div>
 
         <div class="camera-frame is-ok" id="cameraFrame">
-          <span class="cam-overlay-label" id="camLabel">CAM-01 • READY</span>
-          <video id="webcamVideo" autoplay playsinline muted></video>
-          <div class="cam-placeholder" id="camPlaceholder">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
-              <circle cx="12" cy="13" r="4"/>
-            </svg>
-            <span>Klik <strong>Aktifkan Kamera</strong> atau <strong>Mulai Auto Scan</strong></span>
-          </div>
-          <div class="sim-tile" id="simTile">TILE</div>
+          <span class="cam-overlay-label">CAM-01 • LIVE</span>
+          <div class="sim-tile" id="simTile">OK</div>
           <span class="corner tl"></span>
           <span class="corner tr"></span>
           <span class="corner bl"></span>
@@ -670,7 +560,7 @@
           <div class="scan-beam"></div>
         </div>
 
-        <div class="flow-arrow" id="arrowRight" aria-hidden="true">
+        <div class="flow-arrow" aria-hidden="true">
           <svg viewBox="0 0 64 40" fill="currentColor">
             <path d="M4 14h34V5l22 15-22 15v-9H4V14z"/>
           </svg>
@@ -708,26 +598,11 @@
   </footer>
 
   <script>
-    let autoTimer = null;
-    let cameraStream = null;
-    let soundEnabled = true;
-
     const liveDate = document.getElementById('liveDate');
     const liveTime = document.getElementById('liveTime');
     const tileSizeSelect = document.getElementById('tileSizeSelect');
     const tileSizeDisplay = document.getElementById('tileSizeDisplay');
-    const sysPill = document.getElementById('sysPill');
-    const sysStatusText = document.getElementById('sysStatusText');
-    const btnToggleAuto = document.getElementById('btnToggleAuto');
-    const btnCamera = document.getElementById('btnCamera');
-    const btnMute = document.getElementById('btnMute');
-    const conveyorTrack = document.getElementById('conveyorTrack');
-    const arrowLeft = document.getElementById('arrowLeft');
-    const arrowRight = document.getElementById('arrowRight');
     const cameraFrame = document.getElementById('cameraFrame');
-    const camLabel = document.getElementById('camLabel');
-    const webcamVideo = document.getElementById('webcamVideo');
-    const camPlaceholder = document.getElementById('camPlaceholder');
     const simTile = document.getElementById('simTile');
     const ceramicForm = document.getElementById('ceramicForm');
     const statusBadge = document.getElementById('statusBadge');
@@ -747,34 +622,18 @@
       tileSizeDisplay.textContent = tileSizeSelect.value;
     });
 
-    // Buzzer Alarm (Web Audio API)
-    function playAlarmBeep() {
-      if (!soundEnabled) return;
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(880, ctx.currentTime);
-        gain.gain.setValueAtTime(0.08, ctx.currentTime);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.18);
-      } catch (e) {}
-    }
-
     // Update Hasil Inspeksi
-    function updateInspection(status) {
-      if (!cameraStream) {
-        simTile.className = 'sim-tile';
-        void simTile.offsetWidth;
-        simTile.textContent = status === 'OK' ? 'OK' : 'NG';
-        simTile.classList.add('pass');
-        if (status === 'NG') simTile.classList.add('defect');
-      }
+    function runAutoInspection() {
+      const isOk = Math.random() > 0.18;
+      const status = isOk ? 'OK' : 'NG';
 
-      if (status === 'OK') {
+      simTile.className = 'sim-tile';
+      void simTile.offsetWidth;
+      simTile.textContent = status;
+      simTile.classList.add('pass');
+      if (!isOk) simTile.classList.add('defect');
+
+      if (isOk) {
         cameraFrame.classList.remove('is-ng');
         cameraFrame.classList.add('is-ok');
         ceramicForm.textContent = 'NORMAL';
@@ -790,75 +649,12 @@
         statusBadge.textContent = 'NG';
         statusBadge.className = 'badge-status ng';
         bellIcon.classList.add('alarm-active');
-        playAlarmBeep();
       }
     }
 
-    // Auto Scan Simulation Toggle
-    btnToggleAuto.addEventListener('click', () => {
-      if (autoTimer) {
-        clearInterval(autoTimer);
-        autoTimer = null;
-        btnToggleAuto.textContent = 'Mulai Auto Scan';
-        sysPill.classList.remove('running');
-        sysStatusText.textContent = 'STANDBY';
-        conveyorTrack.classList.remove('moving');
-        arrowLeft.classList.remove('active');
-        arrowRight.classList.remove('active');
-        cameraFrame.classList.remove('scanning');
-        camLabel.textContent = cameraStream ? 'CAM-01 • LIVE' : 'CAM-01 • READY';
-      } else {
-        btnToggleAuto.textContent = 'Stop Auto Scan';
-        sysPill.classList.add('running');
-        sysStatusText.textContent = 'SCANNING';
-        conveyorTrack.classList.add('moving');
-        arrowLeft.classList.add('active');
-        arrowRight.classList.add('active');
-        cameraFrame.classList.add('scanning');
-        camLabel.textContent = cameraStream ? 'CAM-01 • LIVE SCAN' : 'CAM-01 • SIM SCAN';
-
-        const runStep = () => {
-          const isOk = Math.random() > 0.18;
-          updateInspection(isOk ? 'OK' : 'NG');
-        };
-        runStep();
-        autoTimer = setInterval(runStep, 2600);
-      }
-    });
-
-    // Live Webcam Toggle
-    btnCamera.addEventListener('click', async () => {
-      if (cameraStream) {
-        cameraStream.getTracks().forEach(t => t.stop());
-        cameraStream = null;
-        webcamVideo.style.display = 'none';
-        camPlaceholder.style.display = 'flex';
-        btnCamera.textContent = 'Aktifkan Kamera';
-        camLabel.textContent = autoTimer ? 'CAM-01 • SIM SCAN' : 'CAM-01 • READY';
-        return;
-      }
-
-      try {
-        cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
-        webcamVideo.srcObject = cameraStream;
-        webcamVideo.style.display = 'block';
-        camPlaceholder.style.display = 'none';
-        btnCamera.textContent = 'Matikan Kamera';
-        camLabel.textContent = autoTimer ? 'CAM-01 • LIVE SCAN' : 'CAM-01 • LIVE';
-      } catch (err) {
-        alert('Kamera tidak dapat diakses. Pastikan izin kamera di browser sudah diizinkan (HTTPS/localhost).');
-      }
-    });
-
-    // Mute Toggle
-    btnMute.addEventListener('click', () => {
-      soundEnabled = !soundEnabled;
-      btnMute.textContent = soundEnabled ? 'Suara Alarm: ON' : 'Suara Alarm: OFF';
-    });
-
-    // Manual Test Buttons
-    document.getElementById('btnManualOk').addEventListener('click', () => updateInspection('OK'));
-    document.getElementById('btnManualNg').addEventListener('click', () => updateInspection('NG'));
+    // Jalan otomatis sejak halaman dibuka
+    runAutoInspection();
+    setInterval(runAutoInspection, 2400);
   </script>
 </body>
 </html>
