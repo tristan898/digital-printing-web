@@ -19,6 +19,7 @@
       --text-main: #0f172a;
       --text-muted: #475569;
       --border: #e2e8f0;
+      --surface: #ffffff;
     }
 
     * {
@@ -45,8 +46,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 40px;
-      background-color: rgba(255, 255, 255, 0.92);
+      padding: 12px 36px;
+      background-color: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
@@ -55,7 +56,7 @@
     .header-left {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
     }
 
     .back-btn {
@@ -84,157 +85,398 @@
 
     .page-title .top {
       display: block;
-      font-size: clamp(20px, 2.5vw, 30px);
+      font-size: clamp(18px, 2vw, 24px);
       font-weight: 400;
       color: var(--text-main);
     }
 
     .page-title .bottom {
       display: block;
-      font-size: clamp(22px, 2.8vw, 34px);
+      font-size: clamp(20px, 2.4vw, 30px);
       font-weight: 800;
       color: var(--blue-primary);
       letter-spacing: 0.5px;
     }
 
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .live-clock {
+      text-align: right;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    .live-clock strong {
+      display: block;
+      font-size: 15px;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+    }
+
     .logo {
-      height: 82px;
+      height: 76px;
       width: auto;
       object-fit: contain;
     }
 
-    /* Main Content */
+    /* Main Container */
     .main-content {
       flex: 1;
       width: 100%;
-      max-width: 1200px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 36px 24px 48px;
+      padding: 24px 24px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Top Control Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 18px;
+      box-shadow: 0 4px 14px rgba(15, 41, 107, 0.04);
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sys-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      background: #f1f5f9;
+      color: var(--text-muted);
+    }
+
+    .sys-pill.running {
+      background: var(--ok-bg);
+      color: var(--ok-color);
+    }
+
+    .sys-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #94a3b8;
+    }
+
+    .sys-pill.running .sys-dot {
+      background: var(--ok-color);
+      animation: pulseDot 1.4s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.25); }
+    }
+
+    select.tile-select {
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .btn {
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--text-main);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--blue-primary);
+      color: var(--blue-primary);
+    }
+
+    .btn-primary {
+      background: var(--blue-primary);
+      color: #ffffff;
+      border-color: var(--blue-primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-dark);
+      color: #ffffff;
+      border-color: var(--blue-dark);
+    }
+
+    .btn-danger {
+      background: var(--ng-bg);
+      color: var(--ng-color);
+      border-color: #fecaca;
+    }
+
+    .btn-danger:hover {
+      background: #fecaca;
+      color: #991b1b;
+    }
+
+    /* Area Visual Inspeksi (Konveyor + Viewfinder) */
+    .inspection-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 8px 24px rgba(15, 41, 107, 0.05);
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 32px;
-    }
-
-    /* Area Visual Inspeksi (Panah Kiri - Kamera - Panah Kanan) */
-    .inspection-stage {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: clamp(16px, 5vw, 72px);
-    }
-
-    /* Panah Arah Jalan Keramik */
-    .flow-arrow {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #cbd5e1;
-      animation: arrowMove 1.6s ease-in-out infinite;
-    }
-
-    .flow-arrow svg {
-      width: clamp(48px, 7vw, 96px);
-      height: auto;
-    }
-
-    @keyframes arrowMove {
-      0%, 100% {
-        transform: translateX(-6px);
-        opacity: 0.55;
-      }
-      50% {
-        transform: translateX(8px);
-        opacity: 1;
-        color: var(--blue-primary);
-      }
-    }
-
-    /* Frame Viewfinder Kamera */
-    .camera-frame {
+      gap: 18px;
       position: relative;
-      width: clamp(220px, 32vw, 360px);
-      aspect-ratio: 1 / 1;
-      background-color: #ffffff;
-      border-radius: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 12px 32px rgba(15, 41, 107, 0.08);
-      border: 1px solid var(--border);
       overflow: hidden;
     }
 
-    /* 4 Sudut Viewfinder */
-    .corner {
-      position: absolute;
-      width: 48px;
-      height: 48px;
-      border: 8px solid var(--text-main);
-      border-radius: 8px;
+    .conveyor-stage {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(14px, 5vw, 68px);
+      position: relative;
+      padding: 10px 0;
     }
 
-    .corner.tl { top: 24px; left: 24px; border-right: none; border-bottom: none; border-bottom-left-radius: 0; border-top-right-radius: 0; }
-    .corner.tr { top: 24px; right: 24px; border-left: none; border-bottom: none; border-bottom-right-radius: 0; border-top-left-radius: 0; }
-    .corner.bl { bottom: 24px; left: 24px; border-right: none; border-top: none; border-top-left-radius: 0; border-bottom-right-radius: 0; }
-    .corner.br { bottom: 24px; right: 24px; border-left: none; border-top: none; border-top-right-radius: 0; border-bottom-left-radius: 0; }
-
-    /* Garis Scan Tengah (Animasi) */
-    .scan-line {
-      width: 42%;
+    /* Track Garis Konveyor */
+    .conveyor-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
       height: 10px;
-      background-color: var(--text-main);
-      border-radius: 99px;
+      background: repeating-linear-gradient(
+        90deg,
+        #e2e8f0 0px,
+        #e2e8f0 18px,
+        #f8fafc 18px,
+        #f8fafc 32px
+      );
+      z-index: 0;
+      opacity: 0.9;
+    }
+
+    .conveyor-track.moving {
+      animation: trackMove 0.8s linear infinite;
+    }
+
+    @keyframes trackMove {
+      from { background-position: 0 0; }
+      to { background-position: 32px 0; }
+    }
+
+    .flow-arrow {
       position: relative;
       z-index: 2;
-      animation: scanPulse 2s ease-in-out infinite;
+      color: #94a3b8;
+      display: flex;
+      align-items: center;
+      background: rgba(248, 250, 252, 0.9);
+      padding: 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
     }
 
-    .camera-frame.is-ok .scan-line {
-      background-color: var(--ok-color);
-      box-shadow: 0 0 18px rgba(22, 163, 74, 0.45);
+    .flow-arrow.active {
+      color: var(--blue-primary);
+      animation: arrowPulse 1.2s ease-in-out infinite;
     }
 
-    .camera-frame.is-ng .scan-line {
-      background-color: var(--ng-color);
-      box-shadow: 0 0 18px rgba(220, 38, 38, 0.55);
+    .flow-arrow svg {
+      width: clamp(36px, 5vw, 64px);
+      height: auto;
     }
 
-    @keyframes scanPulse {
-      0%, 100% { transform: scaleX(1); }
-      50% { transform: scaleX(1.12); }
+    @keyframes arrowPulse {
+      0%, 100% { transform: translateX(-3px); }
+      50% { transform: translateX(6px); }
     }
+
+    /* Camera Viewfinder */
+    .camera-frame {
+      position: relative;
+      z-index: 3;
+      width: clamp(220px, 32vw, 340px);
+      aspect-ratio: 1 / 1;
+      background: #0f172a;
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.16);
+      overflow: hidden;
+      border: 3px solid #cbd5e1;
+      transition: border-color 0.25s ease;
+    }
+
+    .camera-frame.is-ok {
+      border-color: var(--ok-color);
+    }
+
+    .camera-frame.is-ng {
+      border-color: var(--ng-color);
+      box-shadow: 0 0 0 6px rgba(220, 38, 38, 0.16), 0 16px 36px rgba(220, 38, 38, 0.2);
+    }
+
+    #webcamVideo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .cam-placeholder {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 12px;
+      text-align: center;
+      padding: 16px;
+    }
+
+    /* Virtual Tile yang melintas di viewfinder saat simulasi */
+    .sim-tile {
+      position: absolute;
+      width: 130px;
+      height: 130px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+      border: 2px solid #cbd5e1;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #475569;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+      z-index: 2;
+    }
+
+    .sim-tile.pass {
+      display: flex;
+      animation: tilePass 1.8s linear forwards;
+    }
+
+    .sim-tile.defect {
+      border: 3px solid var(--ng-color);
+      background: linear-gradient(135deg, #fee2e2, #fecaca);
+      color: #991b1b;
+    }
+
+    @keyframes tilePass {
+      0% { left: -150px; }
+      50% { left: calc(50% - 65px); }
+      100% { left: calc(100% + 20px); }
+    }
+
+    /* 4 Corner Brackets */
+    .corner {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      border: 6px solid rgba(255, 255, 255, 0.9);
+      border-radius: 6px;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .corner.tl { top: 18px; left: 18px; border-right: none; border-bottom: none; border-bottom-left-radius: 0; border-top-right-radius: 0; }
+    .corner.tr { top: 18px; right: 18px; border-left: none; border-bottom: none; border-bottom-right-radius: 0; border-top-left-radius: 0; }
+    .corner.bl { bottom: 18px; left: 18px; border-right: none; border-top: none; border-top-left-radius: 0; border-bottom-right-radius: 0; }
+    .corner.br { bottom: 18px; right: 18px; border-left: none; border-top: none; border-top-right-radius: 0; border-bottom-left-radius: 0; }
 
     .scan-beam {
       position: absolute;
-      left: 24px;
-      right: 24px;
+      left: 18px;
+      right: 18px;
       height: 3px;
-      background: linear-gradient(90deg, transparent, var(--blue-primary), transparent);
-      opacity: 0.45;
-      animation: beamSweep 2.6s ease-in-out infinite;
+      background: linear-gradient(90deg, transparent, #38bdf8, transparent);
+      z-index: 4;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .camera-frame.scanning .scan-beam {
+      opacity: 0.9;
+      animation: beamSweep 1.8s ease-in-out infinite;
     }
 
     @keyframes beamSweep {
-      0% { top: 28px; }
-      50% { top: calc(100% - 31px); }
-      100% { top: 28px; }
+      0% { top: 22px; }
+      50% { top: calc(100% - 25px); }
+      100% { top: 22px; }
     }
 
-    /* Panel Informasi Bawah (3 Kolom) */
+    .cam-overlay-label {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      background: rgba(15, 23, 42, 0.72);
+      color: #e2e8f0;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Main Status Bar (3 Kolom sesuai sketsa) */
     .status-bar {
       width: 100%;
-      background-color: #ffffff;
+      background-color: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 22px 28px;
+      border-radius: 18px;
+      padding: 20px 24px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+      gap: 16px;
       align-items: center;
-      box-shadow: 0 8px 24px rgba(15, 41, 107, 0.05);
+      box-shadow: 0 6px 20px rgba(15, 41, 107, 0.04);
     }
 
     .info-item {
@@ -242,11 +484,11 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 6px;
+      gap: 4px;
     }
 
     .info-label {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 600;
       letter-spacing: 1px;
       color: var(--text-muted);
@@ -263,16 +505,15 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 14px;
+      gap: 12px;
     }
 
     .badge-status {
-      padding: 6px 18px;
+      padding: 5px 18px;
       border-radius: 999px;
-      font-size: clamp(16px, 1.8vw, 20px);
+      font-size: clamp(15px, 1.6vw, 19px);
       font-weight: 800;
       letter-spacing: 0.5px;
-      transition: all 0.25s ease;
     }
 
     .badge-status.ok {
@@ -286,50 +527,123 @@
     }
 
     .bell-icon {
-      width: 34px;
-      height: 34px;
+      width: 30px;
+      height: 30px;
       color: var(--text-main);
-      transition: color 0.25s ease;
     }
 
     .bell-icon.alarm-active {
       color: var(--ng-color);
-      animation: bellRing 0.55s ease-in-out infinite;
+      animation: bellRing 0.5s ease-in-out infinite;
       transform-origin: top center;
     }
 
     @keyframes bellRing {
       0%, 100% { transform: rotate(0deg); }
-      25% { transform: rotate(15deg); }
-      50% { transform: rotate(-15deg); }
+      25% { transform: rotate(16deg); }
+      50% { transform: rotate(-16deg); }
       75% { transform: rotate(10deg); }
     }
 
-    /* Tombol Simulasi (untuk testing tampilan OK / NG) */
-    .sim-controls {
+    /* KPI Counters */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: 0 4px 14px rgba(15, 41, 107, 0.03);
+    }
+
+    .kpi-card .label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .kpi-card .value {
+      font-size: 26px;
+      font-weight: 800;
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-card.ok .value { color: var(--ok-color); }
+    .kpi-card.ng .value { color: var(--ng-color); }
+    .kpi-card.rate .value { color: var(--blue-primary); }
+
+    /* Tabel Log Inspeksi Terbaru */
+    .log-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(15, 41, 107, 0.03);
+    }
+
+    .log-header {
       display: flex;
       align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      justify-content: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      background: #f8fafc;
     }
 
-    .sim-btn {
-      padding: 8px 16px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border);
-      background-color: #ffffff;
-      color: var(--text-muted);
-      font-family: 'Poppins', sans-serif;
+    .log-header h2 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
       font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
     }
 
-    .sim-btn:hover {
-      border-color: var(--blue-primary);
-      color: var(--blue-primary);
+    th, td {
+      padding: 10px 16px;
+      text-align: left;
+      border-bottom: 1px solid #f1f5f9;
+      white-space: nowrap;
+    }
+
+    th {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .pill-mini {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .pill-mini.ok { background: var(--ok-bg); color: var(--ok-color); }
+    .pill-mini.ng { background: var(--ng-bg); color: var(--ng-color); }
+
+    .empty-log {
+      text-align: center;
+      color: #94a3b8;
+      padding: 22px;
+      font-size: 13px;
     }
 
     /* Footer */
@@ -339,42 +653,44 @@
       font-size: 12px;
       color: #94a3b8;
       border-top: 1px solid var(--border);
-      background-color: #ffffff;
+      background-color: var(--surface);
     }
 
-    /* Responsif Tablet & HP */
+    /* Responsif */
+    @media (max-width: 900px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
     @media (max-width: 768px) {
       .header {
         padding: 12px 16px;
       }
 
+      .live-clock {
+        display: none;
+      }
+
       .logo {
-        height: 56px;
+        height: 52px;
       }
 
-      .inspection-stage {
-        gap: 12px;
+      .main-content {
+        padding: 16px 14px 32px;
       }
 
-      .corner {
-        width: 34px;
-        height: 34px;
-        border-width: 6px;
+      .conveyor-stage {
+        gap: 10px;
       }
-
-      .corner.tl { top: 16px; left: 16px; }
-      .corner.tr { top: 16px; right: 16px; }
-      .corner.bl { bottom: 16px; left: 16px; }
-      .corner.br { bottom: 16px; right: 16px; }
 
       .status-bar {
         grid-template-columns: 1fr;
-        gap: 18px;
-        padding: 20px;
+        gap: 14px;
       }
 
       .info-item:not(:last-child) {
-        padding-bottom: 16px;
+        padding-bottom: 12px;
         border-bottom: 1px solid #f1f5f9;
       }
     }
@@ -396,40 +712,85 @@
       </div>
     </div>
 
-    <img src="LOGO ROMAN (1).png" alt="Logo ROMAN" class="logo" />
+    <div class="header-right">
+      <div class="live-clock">
+        <span id="liveDate">--</span>
+        <strong id="liveTime">00:00:00</strong>
+      </div>
+      <img src="LOGO ROMAN (1).png" alt="Logo ROMAN" class="logo" />
+    </div>
   </header>
 
   <!-- Main Content -->
   <main class="main-content">
-    <!-- Area Kamera & Arah Jalan Keramik -->
-    <section class="inspection-stage" aria-label="Area Inspeksi Kamera">
-      <div class="flow-arrow" aria-hidden="true">
-        <svg viewBox="0 0 64 40" fill="currentColor">
-          <path d="M4 14h34V5l22 15-22 15v-9H4V14z"/>
-        </svg>
+
+    <!-- Control Toolbar -->
+    <section class="toolbar" aria-label="Kontrol Inspeksi">
+      <div class="toolbar-group">
+        <span class="sys-pill" id="sysPill">
+          <span class="sys-dot"></span>
+          <span id="sysStatusText">STANDBY</span>
+        </span>
+
+        <select class="tile-select" id="tileSizeSelect" aria-label="Pilih Ukuran Keramik">
+          <option value="600 x 600 mm">600 x 600 mm</option>
+          <option value="600 x 1200 mm">600 x 1200 mm</option>
+          <option value="300 x 600 mm">300 x 600 mm</option>
+          <option value="800 x 800 mm">800 x 800 mm</option>
+        </select>
       </div>
 
-      <div class="camera-frame is-ok" id="cameraFrame">
-        <span class="corner tl"></span>
-        <span class="corner tr"></span>
-        <span class="corner bl"></span>
-        <span class="corner br"></span>
-        <div class="scan-beam"></div>
-        <div class="scan-line"></div>
-      </div>
-
-      <div class="flow-arrow" aria-hidden="true">
-        <svg viewBox="0 0 64 40" fill="currentColor">
-          <path d="M4 14h34V5l22 15-22 15v-9H4V14z"/>
-        </svg>
+      <div class="toolbar-group">
+        <button class="btn btn-primary" id="btnToggleAuto">Mulai Auto Scan</button>
+        <button class="btn" id="btnCamera">Aktifkan Kamera</button>
+        <button class="btn" id="btnMute">Suara Alarm: ON</button>
+        <button class="btn" id="btnManualOk">Catat OK</button>
+        <button class="btn btn-danger" id="btnManualNg">Catat NG</button>
       </div>
     </section>
 
-    <!-- Panel Informasi Bawah -->
+    <!-- Area Visual Inspeksi -->
+    <section class="inspection-card" aria-label="Area Inspeksi Kamera">
+      <div class="conveyor-stage">
+        <div class="conveyor-track" id="conveyorTrack"></div>
+
+        <div class="flow-arrow" id="arrowLeft" aria-hidden="true">
+          <svg viewBox="0 0 64 40" fill="currentColor">
+            <path d="M4 14h34V5l22 15-22 15v-9H4V14z"/>
+          </svg>
+        </div>
+
+        <div class="camera-frame is-ok" id="cameraFrame">
+          <span class="cam-overlay-label" id="camLabel">CAM-01 • READY</span>
+          <video id="webcamVideo" autoplay playsinline muted></video>
+          <div class="cam-placeholder" id="camPlaceholder">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+              <circle cx="12" cy="13" r="4"/>
+            </svg>
+            <span>Klik <strong>Aktifkan Kamera</strong> atau <strong>Mulai Auto Scan</strong></span>
+          </div>
+          <div class="sim-tile" id="simTile">TILE</div>
+          <span class="corner tl"></span>
+          <span class="corner tr"></span>
+          <span class="corner bl"></span>
+          <span class="corner br"></span>
+          <div class="scan-beam"></div>
+        </div>
+
+        <div class="flow-arrow" id="arrowRight" aria-hidden="true">
+          <svg viewBox="0 0 64 40" fill="currentColor">
+            <path d="M4 14h34V5l22 15-22 15v-9H4V14z"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Status Bar Utama (Sesuai Sketsa) -->
     <section class="status-bar" aria-label="Status Inspeksi Keramik">
       <div class="info-item">
         <span class="info-label">Size Tile</span>
-        <span class="info-value" id="tileSize">600 x 600 mm</span>
+        <span class="info-value" id="tileSizeDisplay">600 x 600 mm</span>
       </div>
 
       <div class="info-item">
@@ -448,42 +809,266 @@
       </div>
     </section>
 
-    <!-- Tombol Simulasi (untuk test OK / NG) -->
-    <div class="sim-controls">
-      <button class="sim-btn" onclick="setStatus('OK')">Simulasi: NORMAL / OK</button>
-      <button class="sim-btn" onclick="setStatus('NG')">Simulasi: UP NORMAL / NG</button>
-    </div>
+    <!-- KPI Counter -->
+    <section class="kpi-grid" aria-label="Statistik Inspeksi">
+      <div class="kpi-card">
+        <div class="label">Total Scan</div>
+        <div class="value" id="kpiTotal">0</div>
+      </div>
+      <div class="kpi-card ok">
+        <div class="label">Total OK</div>
+        <div class="value" id="kpiOk">0</div>
+      </div>
+      <div class="kpi-card ng">
+        <div class="label">Total NG</div>
+        <div class="value" id="kpiNg">0</div>
+      </div>
+      <div class="kpi-card rate">
+        <div class="label">Reject Rate</div>
+        <div class="value" id="kpiRate">0.0%</div>
+      </div>
+    </section>
+
+    <!-- Log Inspeksi Terbaru -->
+    <section class="log-card" aria-label="Riwayat Scan Terbaru">
+      <div class="log-header">
+        <h2>Log Inspeksi Terbaru (Tersimpan Lokal)</h2>
+        <button class="btn" id="btnResetLog" style="padding:5px 12px;font-size:12px;">Reset Data</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Waktu</th>
+              <th>Size Tile</th>
+              <th>Ceramic Form</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="logTableBody">
+            <tr><td colspan="4" class="empty-log">Belum ada data inspeksi.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
   </main>
 
   <footer class="footer">
-    &copy; 2026 Digital Printing Maintenance &bull; Inspection CAM
+    &copy; 2026 Digital Printing Maintenance &bull; Inspection CAM (SACMI DHD708)
   </footer>
 
   <script>
-    function setStatus(status) {
-      const frame = document.getElementById('cameraFrame');
-      const formEl = document.getElementById('ceramicForm');
-      const badgeEl = document.getElementById('statusBadge');
-      const bellEl = document.getElementById('bellIcon');
+    const STORAGE_KEY = 'dp_inspection_logs';
+    let logs = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    let autoTimer = null;
+    let cameraStream = null;
+    let soundEnabled = true;
 
-      if (status === 'OK') {
-        frame.classList.remove('is-ng');
-        frame.classList.add('is-ok');
-        formEl.textContent = 'NORMAL';
-        formEl.style.color = '#0f172a';
-        badgeEl.textContent = 'OK';
-        badgeEl.className = 'badge-status ok';
-        bellEl.classList.remove('alarm-active');
-      } else {
-        frame.classList.remove('is-ok');
-        frame.classList.add('is-ng');
-        formEl.textContent = 'UP NORMAL';
-        formEl.style.color = '#dc2626';
-        badgeEl.textContent = 'NG';
-        badgeEl.className = 'badge-status ng';
-        bellEl.classList.add('alarm-active');
-      }
+    // Elements
+    const liveDate = document.getElementById('liveDate');
+    const liveTime = document.getElementById('liveTime');
+    const tileSizeSelect = document.getElementById('tileSizeSelect');
+    const tileSizeDisplay = document.getElementById('tileSizeDisplay');
+    const sysPill = document.getElementById('sysPill');
+    const sysStatusText = document.getElementById('sysStatusText');
+    const btnToggleAuto = document.getElementById('btnToggleAuto');
+    const btnCamera = document.getElementById('btnCamera');
+    const btnMute = document.getElementById('btnMute');
+    const conveyorTrack = document.getElementById('conveyorTrack');
+    const arrowLeft = document.getElementById('arrowLeft');
+    const arrowRight = document.getElementById('arrowRight');
+    const cameraFrame = document.getElementById('cameraFrame');
+    const camLabel = document.getElementById('camLabel');
+    const webcamVideo = document.getElementById('webcamVideo');
+    const camPlaceholder = document.getElementById('camPlaceholder');
+    const simTile = document.getElementById('simTile');
+    const ceramicForm = document.getElementById('ceramicForm');
+    const statusBadge = document.getElementById('statusBadge');
+    const bellIcon = document.getElementById('bellIcon');
+    const logTableBody = document.getElementById('logTableBody');
+
+    // Jam Real-Time
+    function updateClock() {
+      const now = new Date();
+      liveDate.textContent = now.toLocaleDateString('id-ID', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
+      liveTime.textContent = now.toLocaleTimeString('id-ID', { hour12: false });
     }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // Update Size Tile
+    tileSizeSelect.addEventListener('change', () => {
+      tileSizeDisplay.textContent = tileSizeSelect.value;
+    });
+
+    // Buzzer Alarm (Web Audio API)
+    function playAlarmBeep() {
+      if (!soundEnabled) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.18);
+      } catch (e) {}
+    }
+
+    // Catat & Render Hasil Inspeksi
+    function recordInspection(status) {
+      const size = tileSizeSelect.value;
+      const form = status === 'OK' ? 'NORMAL' : 'UP NORMAL';
+      const now = new Date();
+      const timeStr = now.toLocaleString('id-ID', {
+        day: '2-digit', month: '2-digit', year: 'numeric',
+        hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+      });
+
+      // Animasi keramik melintas jika kamera webcam tidak aktif
+      if (!cameraStream) {
+        simTile.className = 'sim-tile';
+        void simTile.offsetWidth;
+        simTile.textContent = status === 'OK' ? 'OK' : 'NG';
+        simTile.classList.add('pass');
+        if (status === 'NG') simTile.classList.add('defect');
+      }
+
+      // Update UI Status
+      if (status === 'OK') {
+        cameraFrame.classList.remove('is-ng');
+        cameraFrame.classList.add('is-ok');
+        ceramicForm.textContent = 'NORMAL';
+        ceramicForm.style.color = '#0f172a';
+        statusBadge.textContent = 'OK';
+        statusBadge.className = 'badge-status ok';
+        bellIcon.classList.remove('alarm-active');
+      } else {
+        cameraFrame.classList.remove('is-ok');
+        cameraFrame.classList.add('is-ng');
+        ceramicForm.textContent = 'UP NORMAL';
+        ceramicForm.style.color = '#dc2626';
+        statusBadge.textContent = 'NG';
+        statusBadge.className = 'badge-status ng';
+        bellIcon.classList.add('alarm-active');
+        playAlarmBeep();
+      }
+
+      // Simpan ke localStorage
+      logs.unshift({ time: timeStr, size, form, status });
+      if (logs.length > 200) logs.pop();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
+      renderStatsAndTable();
+    }
+
+    function renderStatsAndTable() {
+      const total = logs.length;
+      const okCount = logs.filter(item => item.status === 'OK').length;
+      const ngCount = total - okCount;
+      const rate = total === 0 ? 0 : (ngCount / total) * 100;
+
+      document.getElementById('kpiTotal').textContent = total;
+      document.getElementById('kpiOk').textContent = okCount;
+      document.getElementById('kpiNg').textContent = ngCount;
+      document.getElementById('kpiRate').textContent = rate.toFixed(1) + '%';
+
+      const recent = logs.slice(0, 8);
+      if (recent.length === 0) {
+        logTableBody.innerHTML = '<tr><td colspan="4" class="empty-log">Belum ada data inspeksi.</td></tr>';
+        return;
+      }
+
+      logTableBody.innerHTML = recent.map(row => `
+        <tr>
+          <td>${row.time}</td>
+          <td>${row.size}</td>
+          <td>${row.form}</td>
+          <td><span class="pill-mini ${row.status === 'OK' ? 'ok' : 'ng'}">${row.status}</span></td>
+        </tr>
+      `).join('');
+    }
+
+    // Auto Scan Simulation Toggle
+    btnToggleAuto.addEventListener('click', () => {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+        btnToggleAuto.textContent = 'Mulai Auto Scan';
+        sysPill.classList.remove('running');
+        sysStatusText.textContent = 'STANDBY';
+        conveyorTrack.classList.remove('moving');
+        arrowLeft.classList.remove('active');
+        arrowRight.classList.remove('active');
+        cameraFrame.classList.remove('scanning');
+        camLabel.textContent = cameraStream ? 'CAM-01 • LIVE' : 'CAM-01 • READY';
+      } else {
+        btnToggleAuto.textContent = 'Stop Auto Scan';
+        sysPill.classList.add('running');
+        sysStatusText.textContent = 'SCANNING';
+        conveyorTrack.classList.add('moving');
+        arrowLeft.classList.add('active');
+        arrowRight.classList.add('active');
+        cameraFrame.classList.add('scanning');
+        camLabel.textContent = cameraStream ? 'CAM-01 • LIVE SCAN' : 'CAM-01 • SIM SCAN';
+
+        const runStep = () => {
+          const isOk = Math.random() > 0.18;
+          recordInspection(isOk ? 'OK' : 'NG');
+        };
+        runStep();
+        autoTimer = setInterval(runStep, 2600);
+      }
+    });
+
+    // Live Webcam Toggle
+    btnCamera.addEventListener('click', async () => {
+      if (cameraStream) {
+        cameraStream.getTracks().forEach(t => t.stop());
+        cameraStream = null;
+        webcamVideo.style.display = 'none';
+        camPlaceholder.style.display = 'flex';
+        btnCamera.textContent = 'Aktifkan Kamera';
+        camLabel.textContent = autoTimer ? 'CAM-01 • SIM SCAN' : 'CAM-01 • READY';
+        return;
+      }
+
+      try {
+        cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+        webcamVideo.srcObject = cameraStream;
+        webcamVideo.style.display = 'block';
+        camPlaceholder.style.display = 'none';
+        btnCamera.textContent = 'Matikan Kamera';
+        camLabel.textContent = autoTimer ? 'CAM-01 • LIVE SCAN' : 'CAM-01 • LIVE';
+      } catch (err) {
+        alert('Kamera tidak dapat diakses. Pastikan izin kamera di browser sudah diizinkan (HTTPS/localhost).');
+      }
+    });
+
+    // Mute Toggle
+    btnMute.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      btnMute.textContent = soundEnabled ? 'Suara Alarm: ON' : 'Suara Alarm: OFF';
+    });
+
+    // Manual Buttons
+    document.getElementById('btnManualOk').addEventListener('click', () => recordInspection('OK'));
+    document.getElementById('btnManualNg').addEventListener('click', () => recordInspection('NG'));
+
+    // Reset Log
+    document.getElementById('btnResetLog').addEventListener('click', () => {
+      if (confirm('Hapus semua riwayat inspeksi lokal?')) {
+        logs = [];
+        localStorage.removeItem(STORAGE_KEY);
+        renderStatsAndTable();
+      }
+    });
+
+    // Initial render
+    renderStatsAndTable();
   </script>
 </body>
 </html>
