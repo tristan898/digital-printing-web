@@ -82,45 +82,60 @@
       object-fit: contain;
     }
 
-    /* Sidebar Navigasi (Interaktif) */
+    /* Sidebar Navigasi */
     .sidebar {
       position: fixed;
       top: 0;
-      left: -280px;
+      left: -300px;
       width: 280px;
       height: 100vh;
-      background-color: #1e3a8a;
-      color: #ffffff;
-      padding: 80px 24px 24px;
+      background-color: #ffffff;
+      padding: 96px 24px 24px;
       transition: left 0.3s ease;
       z-index: 90;
-      box-shadow: 4px 0 15px rgba(0, 0, 0, 0.15);
+      box-shadow: 4px 0 20px rgba(0, 0, 0, 0.12);
     }
 
     .sidebar.active {
       left: 0;
     }
 
-    .sidebar ul {
-      list-style: none;
+    .menu-list {
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 20px;
+      align-items: center;
     }
 
-    .sidebar a {
-      color: #ffffff;
+    /* Tombol 3D Pill (Sesuai Desain Gambar) */
+    .pill-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 220px;
+      padding: 12px 20px;
+      background-color: #ffffff;
+      color: #000000;
       text-decoration: none;
       font-size: 16px;
       font-weight: 500;
-      display: block;
-      padding: 10px 14px;
-      border-radius: 8px;
-      transition: background 0.2s;
+      border: 2.5px solid #000000;
+      border-radius: 999px;
+      /* Efek 3D biru di bawah */
+      box-shadow: 0 7px 0 0 #3b66f5, 0 7px 0 2.5px #000000;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
 
-    .sidebar a:hover {
-      background-color: rgba(255, 255, 255, 0.15);
+    .pill-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 9px 0 0 #3b66f5, 0 9px 0 2.5px #000000;
+    }
+
+    .pill-btn:active {
+      transform: translateY(5px);
+      box-shadow: 0 2px 0 0 #3b66f5, 0 2px 0 2.5px #000000;
     }
 
     .overlay {
@@ -224,12 +239,11 @@
   <!-- Sidebar Menu -->
   <div class="overlay" id="overlay"></div>
   <nav class="sidebar" id="sidebar">
-    <ul>
-      <li><a href="#beranda">Beranda</a></li>
-      <li><a href="#data-mesin">Pengelolaan Data Mesin</a></li>
-      <li><a href="#monitoring">Monitoring Pekerjaan</a></li>
-      <li><a href="#riwayat">Riwayat Perawatan</a></li>
-    </ul>
+    <div class="menu-list">
+      <a href="inspection_cam.html" class="pill-btn">Inspection CAM</a>
+      <a href="history_cam.html" class="pill-btn">HISTORY CAM</a>
+      <a href="others.html" class="pill-btn">OTHERS</a>
+    </div>
   </nav>
 
   <!-- Main Content -->
