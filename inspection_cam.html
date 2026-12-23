@@ -116,7 +116,7 @@
     }
 
     .logo {
-      height: 76px;
+      height: 74px;
       width: auto;
       object-fit: contain;
     }
@@ -125,13 +125,13 @@
     .main-content {
       flex: 1;
       width: 100%;
-      max-width: 1180px;
+      max-width: 1340px;
       margin: 0 auto;
-      padding: 28px 24px 44px;
+      padding: 24px 24px 40px;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 22px;
+      gap: 20px;
     }
 
     /* Baris AUTO SCANNING (Center, Hitam Polos) + Icon Setting di Kanan */
@@ -143,8 +143,8 @@
       background: var(--surface);
       border: 1.5px solid var(--black);
       border-radius: 14px;
-      padding: 14px 20px;
-      min-height: 58px;
+      padding: 13px 20px;
+      min-height: 56px;
     }
 
     .auto-label {
@@ -158,7 +158,7 @@
 
     .settings-btn {
       position: absolute;
-      right: 16px;
+      right: 14px;
       width: 40px;
       height: 40px;
       border-radius: 10px;
@@ -182,12 +182,155 @@
       height: 20px;
     }
 
-    /* Area Visual Inspeksi (Konveyor + Viewfinder) */
+    /* Workspace 3 Kolom: Kotak Kiri | Kamera Tengah | Kotak Kanan */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 270px 1fr 290px;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    /* Side Panels (Kiri & Kanan) */
+    .side-panel {
+      background: var(--surface);
+      border: 1.5px solid var(--black);
+      border-radius: 18px;
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .panel-title {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--blue);
+      border-bottom: 1.5px solid var(--black);
+      padding-bottom: 10px;
+    }
+
+    /* Kotak Kiri: Data Hasil */
+    .result-box {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      background: var(--bg);
+    }
+
+    .result-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #4b5563;
+    }
+
+    .result-value {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--black);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .result-value.status-detect {
+      color: var(--blue);
+    }
+
+    .result-value.status-standby {
+      color: var(--black);
+    }
+
+    .count-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .count-card {
+      border: 1.5px solid var(--black);
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .count-card.ok-card {
+      background: var(--blue-light);
+      border-color: var(--blue);
+    }
+
+    .count-card.ng-card {
+      background: var(--black);
+      color: #ffffff;
+      border-color: var(--black);
+    }
+
+    .count-card .c-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      display: block;
+    }
+
+    .count-card.ok-card .c-label {
+      color: var(--blue-dark);
+    }
+
+    .count-card .c-num {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.25;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .count-card.ok-card .c-num {
+      color: var(--blue);
+    }
+
+    /* Kotak Kanan: List Parameter Setting */
+    .param-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .param-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e5e7eb;
+      font-size: 12.5px;
+    }
+
+    .param-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .param-list .p-name {
+      color: #374151;
+      font-weight: 500;
+    }
+
+    .param-list .p-val {
+      color: var(--black);
+      font-weight: 700;
+      text-align: right;
+    }
+
+    /* Area Tengah: Konveyor + Viewfinder */
     .inspection-card {
       background: var(--surface);
       border: 1.5px solid var(--black);
       border-radius: 18px;
-      padding: 40px 24px;
+      padding: 32px 20px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -201,7 +344,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: clamp(14px, 5vw, 68px);
+      gap: clamp(12px, 3vw, 44px);
       position: relative;
       padding: 10px 0;
     }
@@ -243,7 +386,7 @@
     }
 
     .flow-arrow svg {
-      width: clamp(36px, 5vw, 60px);
+      width: clamp(30px, 3.8vw, 48px);
       height: auto;
     }
 
@@ -256,7 +399,7 @@
     .camera-frame {
       position: relative;
       z-index: 3;
-      width: clamp(230px, 34vw, 350px);
+      width: clamp(220px, 26vw, 330px);
       aspect-ratio: 1 / 1;
       background: var(--black);
       border-radius: 20px;
@@ -279,8 +422,8 @@
 
     .sim-tile {
       position: absolute;
-      width: 146px;
-      height: 146px;
+      width: 136px;
+      height: 136px;
       border-radius: 8px;
       background: var(--blue-light);
       border: 2.5px solid var(--blue);
@@ -318,31 +461,31 @@
     }
 
     @keyframes tilePass {
-      0% { left: -165px; }
-      50% { left: calc(50% - 73px); }
+      0% { left: -155px; }
+      50% { left: calc(50% - 68px); }
       100% { left: calc(100% + 20px); }
     }
 
     /* 4 Corner Brackets */
     .corner {
       position: absolute;
-      width: 38px;
-      height: 38px;
+      width: 34px;
+      height: 34px;
       border: 5px solid #ffffff;
       border-radius: 5px;
       z-index: 4;
       pointer-events: none;
     }
 
-    .corner.tl { top: 18px; left: 18px; border-right: none; border-bottom: none; border-bottom-left-radius: 0; border-top-right-radius: 0; }
-    .corner.tr { top: 18px; right: 18px; border-left: none; border-bottom: none; border-bottom-right-radius: 0; border-top-left-radius: 0; }
-    .corner.bl { bottom: 18px; left: 18px; border-right: none; border-top: none; border-top-left-radius: 0; border-bottom-right-radius: 0; }
-    .corner.br { bottom: 18px; right: 18px; border-left: none; border-top: none; border-top-right-radius: 0; border-bottom-left-radius: 0; }
+    .corner.tl { top: 16px; left: 16px; border-right: none; border-bottom: none; border-bottom-left-radius: 0; border-top-right-radius: 0; }
+    .corner.tr { top: 16px; right: 16px; border-left: none; border-bottom: none; border-bottom-right-radius: 0; border-top-left-radius: 0; }
+    .corner.bl { bottom: 16px; left: 16px; border-right: none; border-top: none; border-top-left-radius: 0; border-bottom-right-radius: 0; }
+    .corner.br { bottom: 16px; right: 16px; border-left: none; border-top: none; border-top-right-radius: 0; border-bottom-left-radius: 0; }
 
     .scan-beam {
       position: absolute;
-      left: 18px;
-      right: 18px;
+      left: 16px;
+      right: 16px;
       height: 2.5px;
       background: linear-gradient(90deg, transparent, #3b82f6, transparent);
       z-index: 4;
@@ -351,9 +494,9 @@
     }
 
     @keyframes beamSweep {
-      0% { top: 22px; }
-      50% { top: calc(100% - 24px); }
-      100% { top: 22px; }
+      0% { top: 20px; }
+      50% { top: calc(100% - 22px); }
+      100% { top: 20px; }
     }
 
     .cam-overlay-label {
@@ -372,13 +515,13 @@
       white-space: nowrap;
     }
 
-    /* Main Status Bar (3 Kolom: Ukuran | Ceramic Status | Jumlah OK / NG) */
+    /* Bottom Bar (Ukuran | Ceramic Status | Alarm) */
     .status-bar {
       width: 100%;
       background-color: var(--surface);
       border: 1.5px solid var(--black);
       border-radius: 16px;
-      padding: 22px 24px;
+      padding: 18px 24px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 16px;
@@ -390,7 +533,7 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 6px;
+      gap: 4px;
     }
 
     .info-label {
@@ -402,16 +545,10 @@
     }
 
     .info-value {
-      font-size: clamp(16px, 1.8vw, 22px);
+      font-size: clamp(16px, 1.7vw, 21px);
       font-weight: 700;
       color: var(--black);
       font-variant-numeric: tabular-nums;
-    }
-
-    .info-sub {
-      font-size: 11px;
-      font-weight: 500;
-      color: #4b5563;
     }
 
     .status-with-bell {
@@ -461,28 +598,6 @@
       75% { transform: rotate(10deg); }
     }
 
-    .count-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: clamp(17px, 1.9vw, 22px);
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .count-ok {
-      color: var(--blue);
-    }
-
-    .count-sep {
-      color: #9ca3af;
-      font-weight: 400;
-    }
-
-    .count-ng {
-      color: var(--black);
-    }
-
     /* Modal Settings Parameter */
     .modal-backdrop {
       position: fixed;
@@ -523,7 +638,6 @@
       font-size: 16px;
       font-weight: 800;
       color: var(--black);
-      letter-spacing: 0.4px;
     }
 
     .modal-close {
@@ -536,9 +650,6 @@
       font-size: 18px;
       font-weight: 700;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
     .modal-close:hover {
@@ -547,20 +658,20 @@
     }
 
     .modal-body {
-      padding: 22px;
+      padding: 20px 22px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 14px;
     }
 
     .field {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
     .field label {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       color: var(--black);
       text-transform: uppercase;
@@ -576,10 +687,10 @@
 
     .field select {
       font-family: 'Poppins', sans-serif;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       color: var(--black);
-      padding: 10px 12px;
+      padding: 9px 12px;
       border-radius: 10px;
       border: 1.5px solid var(--black);
       background: var(--surface);
@@ -588,11 +699,6 @@
     .field input[type="range"] {
       accent-color: var(--blue);
       cursor: pointer;
-    }
-
-    .field-hint {
-      font-size: 11px;
-      color: #4b5563;
     }
 
     .modal-footer {
@@ -612,7 +718,6 @@
       border-radius: 10px;
       border: 1.5px solid var(--black);
       cursor: pointer;
-      transition: all 0.18s ease;
     }
 
     .btn-cancel {
@@ -640,7 +745,25 @@
       background-color: var(--surface);
     }
 
-    /* Responsif */
+    /* Responsif Tablet & HP */
+    @media (max-width: 1080px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .inspection-card {
+        order: 1;
+      }
+
+      .panel-left {
+        order: 2;
+      }
+
+      .panel-right {
+        order: 3;
+      }
+    }
+
     @media (max-width: 768px) {
       .header {
         padding: 12px 16px;
@@ -651,24 +774,20 @@
       }
 
       .logo {
-        height: 52px;
+        height: 50px;
       }
 
       .main-content {
-        padding: 18px 14px 32px;
-      }
-
-      .conveyor-stage {
-        gap: 10px;
+        padding: 16px 14px 32px;
       }
 
       .status-bar {
         grid-template-columns: 1fr;
-        gap: 16px;
+        gap: 14px;
       }
 
       .info-item:not(:last-child) {
-        padding-bottom: 14px;
+        padding-bottom: 12px;
         border-bottom: 1px solid #e5e7eb;
       }
     }
@@ -702,7 +821,7 @@
   <!-- Main Content -->
   <main class="main-content">
 
-    <!-- AUTO SCANNING di Tengah + Icon Setting Hitam di Kanan -->
+    <!-- Baris AUTO SCANNING di Tengah + Icon Setting Hitam -->
     <section class="top-bar" aria-label="Status Sistem">
       <span class="auto-label">AUTO SCANNING</span>
 
@@ -714,44 +833,109 @@
       </button>
     </section>
 
-    <!-- Area Visual Inspeksi -->
-    <section class="inspection-card" aria-label="Area Inspeksi Kamera">
-      <div class="conveyor-stage">
-        <div class="conveyor-track"></div>
+    <!-- Workspace 3 Kolom -->
+    <section class="workspace-grid">
 
-        <div class="flow-arrow" aria-hidden="true">
-          <svg viewBox="0 0 64 40" fill="currentColor">
-            <path d="M4 14h34V5l22 15-22 15v-9H4V14z"/>
-          </svg>
+      <!-- KOTAK KIRI: Data Hasil -->
+      <aside class="side-panel panel-left" aria-label="Data Hasil Inspeksi">
+        <h2 class="panel-title">Data Hasil</h2>
+
+        <div class="result-box">
+          <span class="result-label">Status Camera</span>
+          <span class="result-value status-standby" id="camStateText">STANDBY</span>
         </div>
 
-        <div class="camera-frame is-ok" id="cameraFrame">
-          <span class="cam-overlay-label" id="camOverlayLabel">CAM- Detection</span>
-          <div class="sim-tile" id="simTile">
-            <span class="tile-res" id="simTileRes">OK</span>
-            <span class="tile-dim" id="simTileDim">600 x 600</span>
+        <div class="result-box">
+          <span class="result-label">Total Counting</span>
+          <span class="result-value" id="totalCount">0</span>
+        </div>
+
+        <div class="count-grid">
+          <div class="count-card ok-card">
+            <span class="c-label">OK</span>
+            <span class="c-num" id="countOk">0</span>
           </div>
-          <span class="corner tl"></span>
-          <span class="corner tr"></span>
-          <span class="corner bl"></span>
-          <span class="corner br"></span>
-          <div class="scan-beam"></div>
+          <div class="count-card ng-card">
+            <span class="c-label">NG</span>
+            <span class="c-num" id="countNg">0</span>
+          </div>
         </div>
+      </aside>
 
-        <div class="flow-arrow" aria-hidden="true">
-          <svg viewBox="0 0 64 40" fill="currentColor">
-            <path d="M4 14h34V5l22 15-22 15v-9H4V14z"/>
-          </svg>
+      <!-- TENGAH: Area Visual Kamera & Konveyor -->
+      <div class="inspection-card" aria-label="Area Inspeksi Kamera">
+        <div class="conveyor-stage">
+          <div class="conveyor-track"></div>
+
+          <div class="flow-arrow" aria-hidden="true">
+            <svg viewBox="0 0 64 40" fill="currentColor">
+              <path d="M4 14h34V5l22 15-22 15v-9H4V14z"/>
+            </svg>
+          </div>
+
+          <div class="camera-frame is-ok" id="cameraFrame">
+            <span class="cam-overlay-label" id="camOverlayLabel">CAM-01 • YOLOv8s</span>
+            <div class="sim-tile" id="simTile">
+              <span class="tile-res" id="simTileRes">OK</span>
+              <span class="tile-dim" id="simTileDim">600 x 600</span>
+            </div>
+            <span class="corner tl"></span>
+            <span class="corner tr"></span>
+            <span class="corner bl"></span>
+            <span class="corner br"></span>
+            <div class="scan-beam"></div>
+          </div>
+
+          <div class="flow-arrow" aria-hidden="true">
+            <svg viewBox="0 0 64 40" fill="currentColor">
+              <path d="M4 14h34V5l22 15-22 15v-9H4V14z"/>
+            </svg>
+          </div>
         </div>
       </div>
+
+      <!-- KOTAK KANAN: Parameter Settingan -->
+      <aside class="side-panel panel-right" aria-label="Inspection Parameters">
+        <h2 class="panel-title">Inspection Parameters</h2>
+        <ul class="param-list">
+          <li>
+            <span class="p-name">Product Size</span>
+            <span class="p-val" id="listSize">600 × 600 mm</span>
+          </li>
+          <li>
+            <span class="p-name">Detection Confidence</span>
+            <span class="p-val" id="listConf">85%</span>
+          </li>
+          <li>
+            <span class="p-name">Defect Detection</span>
+            <span class="p-val" id="listDefect">Crack, Chip, Stain</span>
+          </li>
+          <li>
+            <span class="p-name">Dimensional Tolerance</span>
+            <span class="p-val" id="listTolerance">±2 mm</span>
+          </li>
+          <li>
+            <span class="p-name">Inspection Mode</span>
+            <span class="p-val" id="listMode">Auto</span>
+          </li>
+          <li>
+            <span class="p-name">Camera Resolution</span>
+            <span class="p-val" id="listRes">1920 × 1080</span>
+          </li>
+          <li>
+            <span class="p-name">Camera FPS</span>
+            <span class="p-val" id="listFps">30 FPS</span>
+          </li>
+        </ul>
+      </aside>
+
     </section>
 
-    <!-- Status Bar Bawah: Ukuran | Ceramic Status | Jumlah OK / NG -->
+    <!-- Status Bar Bawah -->
     <section class="status-bar" aria-label="Hasil Pembacaan Kamera">
       <div class="info-item">
-        <span class="info-label">Ukuran</span>
-        <span class="info-value" id="detectedSize">600 x 600 mm</span>
-        
+        <span class="info-label">Ukuran Terbaca</span>
+        <span class="info-value" id="detectedSize">600 × 600 mm</span>
       </div>
 
       <div class="info-item">
@@ -762,17 +946,11 @@
             <path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm6.36-5.29L17 15.35V11a5 5 0 0 0-4-4.9V5a1 1 0 1 0-2 0v1.1A5 5 0 0 0 7 11v4.35l-1.36 1.36A1 1 0 0 0 6.35 18.4h11.3a1 1 0 0 0 .71-1.69z"/>
           </svg>
         </div>
-        <span class="info-sub" id="confHint"></span>
       </div>
 
       <div class="info-item">
-        <span class="info-label">Jumlah OK / NG</span>
-        <div class="count-row">
-          <span class="count-ok" id="countOk">0 </span>
-          <span class="count-sep">/</span>
-          <span class="count-ng" id="countNg">0 </span>
-        </div>
-        <span class="info-sub" id="modelHint"></span>
+        <span class="info-label">Model AI</span>
+        <span class="info-value" id="modelDisplay">YOLOv8s</span>
       </div>
     </section>
 
@@ -787,32 +965,57 @@
       </div>
       <div class="modal-body">
         <div class="field">
-          <label for="paramSize">1. Target Ukuran</label>
+          <label for="paramSize">Product Size (Target Ukuran)</label>
           <select id="paramSize">
-            <option value="600 x 600 mm">600 x 600 mm</option>
-            <option value="600 x 1200 mm">600 x 1200 mm</option>
-            <option value="300 x 600 mm">300 x 600 mm</option>
-            <option value="800 x 800 mm">800 x 800 mm</option>
+            <option value="600 × 600 mm">600 × 600 mm</option>
+            <option value="600 × 1200 mm">600 × 1200 mm</option>
+            <option value="300 × 600 mm">300 × 600 mm</option>
+            <option value="800 × 800 mm">800 × 800 mm</option>
           </select>
-          <span class="field-hint"></span>
         </div>
 
         <div class="field">
           <label for="paramConf">
-            <span>2. Detection Confidence</span>
-            <span id="confValueLabel"></span>
+            <span>Detection Confidence</span>
+            <span id="confValueLabel">85%</span>
           </label>
           <input type="range" id="paramConf" min="50" max="99" step="1" value="85" />
-          <span class="field-hint"></span>
         </div>
 
         <div class="field">
-          <label for="paramModel">3. Model AI</label>
+          <label for="paramModel">Model AI</label>
           <select id="paramModel">
-            <option value="YOLOv8n">MODEL V1</option>
-            <option value="YOLOv8s" selected>MODEL V2</option>
-            <option value="YOLOv11m">MODEL V3</option>
-            <option value="CeramicNet-v2">MODEL V4</option>
+            <option value="YOLOv8n">YOLOv8n (Fast)</option>
+            <option value="YOLOv8s" selected>YOLOv8s (Balanced)</option>
+            <option value="YOLOv11m">YOLOv11m (High Accuracy)</option>
+            <option value="CeramicNet-v2">CeramicNet-v2 (Custom)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="paramTolerance">Dimensional Tolerance</label>
+          <select id="paramTolerance">
+            <option value="±1 mm">±1 mm</option>
+            <option value="±2 mm" selected>±2 mm</option>
+            <option value="±3 mm">±3 mm</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="paramRes">Camera Resolution</label>
+          <select id="paramRes">
+            <option value="1280 × 720">1280 × 720</option>
+            <option value="1920 × 1080" selected>1920 × 1080</option>
+            <option value="2560 × 1440">2560 × 1440</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="paramFps">Camera FPS</label>
+          <select id="paramFps">
+            <option value="15 FPS">15 FPS</option>
+            <option value="30 FPS" selected>30 FPS</option>
+            <option value="60 FPS">60 FPS</option>
           </select>
         </div>
       </div>
@@ -824,22 +1027,26 @@
   </div>
 
   <footer class="footer">
-    &copy; Digital Printing Maintenance &bull; Inspection CAM 
+    &copy; 2026 Digital Printing Maintenance &bull; Inspection CAM (SACMI DHD708)
   </footer>
 
   <script>
     const AVAILABLE_SIZES = [
-      '600 x 600 mm',
-      '600 x 1200 mm',
-      '300 x 600 mm',
-      '800 x 800 mm'
+      '600 × 600 mm',
+      '600 × 1200 mm',
+      '300 × 600 mm',
+      '800 × 800 mm'
     ];
 
-    // Default Parameter
     let config = {
-      targetSize: '600 x 600 mm',
+      targetSize: '600 × 600 mm',
       confidence: 85,
-      model: 'YOLOv8s'
+      model: 'YOLOv8s',
+      defect: 'Crack, Chip, Stain',
+      tolerance: '±2 mm',
+      mode: 'Auto',
+      resolution: '1920 × 1080',
+      fps: '30 FPS'
     };
 
     let totalOk = 0;
@@ -848,6 +1055,11 @@
     // Elements
     const liveDate = document.getElementById('liveDate');
     const liveTime = document.getElementById('liveTime');
+    const camStateText = document.getElementById('camStateText');
+    const totalCountEl = document.getElementById('totalCount');
+    const countOkEl = document.getElementById('countOk');
+    const countNgEl = document.getElementById('countNg');
+
     const cameraFrame = document.getElementById('cameraFrame');
     const camOverlayLabel = document.getElementById('camOverlayLabel');
     const simTile = document.getElementById('simTile');
@@ -855,13 +1067,18 @@
     const simTileDim = document.getElementById('simTileDim');
 
     const detectedSizeEl = document.getElementById('detectedSize');
-    const targetSizeHint = document.getElementById('targetSizeHint');
     const ceramicStatusBadge = document.getElementById('ceramicStatusBadge');
     const bellIcon = document.getElementById('bellIcon');
-    const confHint = document.getElementById('confHint');
-    const countOkEl = document.getElementById('countOk');
-    const countNgEl = document.getElementById('countNg');
-    const modelHint = document.getElementById('modelHint');
+    const modelDisplay = document.getElementById('modelDisplay');
+
+    // Parameter List Elements
+    const listSize = document.getElementById('listSize');
+    const listConf = document.getElementById('listConf');
+    const listDefect = document.getElementById('listDefect');
+    const listTolerance = document.getElementById('listTolerance');
+    const listMode = document.getElementById('listMode');
+    const listRes = document.getElementById('listRes');
+    const listFps = document.getElementById('listFps');
 
     // Modal Elements
     const settingsModal = document.getElementById('settingsModal');
@@ -869,10 +1086,14 @@
     const closeSettings = document.getElementById('closeSettings');
     const cancelSettings = document.getElementById('cancelSettings');
     const saveSettings = document.getElementById('saveSettings');
+
     const paramSize = document.getElementById('paramSize');
     const paramConf = document.getElementById('paramConf');
     const confValueLabel = document.getElementById('confValueLabel');
     const paramModel = document.getElementById('paramModel');
+    const paramTolerance = document.getElementById('paramTolerance');
+    const paramRes = document.getElementById('paramRes');
+    const paramFps = document.getElementById('paramFps');
 
     // Jam Real-Time
     function updateClock() {
@@ -883,20 +1104,26 @@
     setInterval(updateClock, 1000);
     updateClock();
 
-    // Update UI hint sesuai parameter
     function applyConfigToUI() {
-      targetSizeHint.textContent = `Target: ${config.targetSize}`;
-      confHint.textContent = `Conf: ${config.confidence}%`;
-      modelHint.textContent = `Model: ${config.model}`;
+      listSize.textContent = config.targetSize;
+      listConf.textContent = `${config.confidence}%`;
+      listDefect.textContent = config.defect;
+      listTolerance.textContent = config.tolerance;
+      listMode.textContent = config.mode;
+      listRes.textContent = config.resolution;
+      listFps.textContent = config.fps;
+      modelDisplay.textContent = config.model;
       camOverlayLabel.textContent = `CAM-01 • ${config.model}`;
     }
 
-    // Buka/Tutup Modal Settings
     openSettings.addEventListener('click', () => {
       paramSize.value = config.targetSize;
       paramConf.value = config.confidence;
       confValueLabel.textContent = `${config.confidence}%`;
       paramModel.value = config.model;
+      paramTolerance.value = config.tolerance;
+      paramRes.value = config.resolution;
+      paramFps.value = config.fps;
       settingsModal.classList.add('active');
     });
 
@@ -918,16 +1145,20 @@
       config.targetSize = paramSize.value;
       config.confidence = Number(paramConf.value);
       config.model = paramModel.value;
+      config.tolerance = paramTolerance.value;
+      config.resolution = paramRes.value;
+      config.fps = paramFps.value;
       applyConfigToUI();
       closeModal();
     });
 
-    // Simulasi Pembacaan Kamera (Ukuran + Status)
+    // Siklus Inspeksi Otomatis (STANDBY -> DETECTION -> STANDBY)
     function runAutoInspection() {
-      // 80% membaca sesuai target, 20% membaca ukuran di luar target
+      camStateText.textContent = 'DETECTION';
+      camStateText.className = 'result-value status-detect';
+
       const isMatch = Math.random() > 0.2;
       let readSize = config.targetSize;
-
       if (!isMatch) {
         const others = AVAILABLE_SIZES.filter((s) => s !== config.targetSize);
         readSize = others[Math.floor(Math.random() * others.length)];
@@ -935,7 +1166,6 @@
 
       const isOk = readSize === config.targetSize;
 
-      // Update animasi keramik di dalam viewfinder
       simTile.className = 'sim-tile';
       void simTile.offsetWidth;
       simTileRes.textContent = isOk ? 'OK' : 'NG';
@@ -943,7 +1173,6 @@
       simTile.classList.add('pass');
       if (!isOk) simTile.classList.add('defect');
 
-      // Update panel bawah
       detectedSizeEl.textContent = readSize;
 
       if (isOk) {
@@ -964,13 +1193,20 @@
         detectedSizeEl.style.color = '#000000';
       }
 
-      countOkEl.textContent = `${totalOk} OK`;
-      countNgEl.textContent = `${totalNg} NG`;
+      totalCountEl.textContent = totalOk + totalNg;
+      countOkEl.textContent = totalOk;
+      countNgEl.textContent = totalNg;
+
+      // Kembali ke STANDBY setelah keramik selesai melintas
+      setTimeout(() => {
+        camStateText.textContent = 'STANDBY';
+        camStateText.className = 'result-value status-standby';
+      }, 1700);
     }
 
     applyConfigToUI();
     runAutoInspection();
-    setInterval(runAutoInspection, 2500);
+    setInterval(runAutoInspection, 2700);
   </script>
 </body>
 </html>
