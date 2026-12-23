@@ -9,17 +9,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
+      --black: #000000;
+      --black-soft: #111827;
+      --blue: #1d4ed8;
       --blue-dark: #0f296b;
-      --blue-primary: #1d4ed8;
-      --blue-soft: #eff6ff;
-      --ok-color: #16a34a;
-      --ok-bg: #dcfce7;
-      --ng-color: #dc2626;
-      --ng-bg: #fee2e2;
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --border: #e2e8f0;
+      --blue-light: #eff6ff;
+      --border: #d1d5db;
       --surface: #ffffff;
+      --bg: #f8fafc;
     }
 
     * {
@@ -30,8 +27,8 @@
 
     body {
       font-family: 'Poppins', sans-serif;
-      background-color: #f8fafc;
-      color: var(--text-main);
+      background-color: var(--bg);
+      color: var(--black-soft);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -47,10 +44,10 @@
       align-items: center;
       justify-content: space-between;
       padding: 12px 36px;
-      background-color: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1.5px solid var(--black);
     }
 
     .header-left {
@@ -60,11 +57,11 @@
     }
 
     .back-btn {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 10px;
-      background: var(--blue-soft);
-      border: 1px solid #dbeafe;
+      background: var(--blue-light);
+      border: 1.5px solid var(--blue);
       color: var(--blue-dark);
       text-decoration: none;
       display: flex;
@@ -75,8 +72,8 @@
     }
 
     .back-btn:hover {
-      background: #dbeafe;
-      transform: translateX(-2px);
+      background: var(--blue);
+      color: #ffffff;
     }
 
     .page-title {
@@ -87,14 +84,14 @@
       display: block;
       font-size: clamp(18px, 2vw, 24px);
       font-weight: 400;
-      color: var(--text-main);
+      color: var(--black);
     }
 
     .page-title .bottom {
       display: block;
       font-size: clamp(20px, 2.4vw, 30px);
       font-weight: 800;
-      color: var(--blue-primary);
+      color: var(--blue);
       letter-spacing: 0.5px;
     }
 
@@ -107,14 +104,14 @@
     .live-clock {
       text-align: right;
       font-size: 13px;
-      color: var(--text-muted);
+      color: #4b5563;
       line-height: 1.3;
     }
 
     .live-clock strong {
       display: block;
       font-size: 15px;
-      color: var(--text-main);
+      color: var(--black);
       font-variant-numeric: tabular-nums;
     }
 
@@ -128,7 +125,7 @@
     .main-content {
       flex: 1;
       width: 100%;
-      max-width: 1200px;
+      max-width: 1180px;
       margin: 0 auto;
       padding: 28px 24px 44px;
       display: flex;
@@ -137,65 +134,53 @@
       gap: 22px;
     }
 
-    /* Top Status Bar (Hanya Indikator Live & Pilihan Ukuran) */
-    .toolbar {
+    /* Baris AUTO SCANNING (Center, Hitam Polos, Tanpa Titik) */
+    .top-bar {
+      position: relative;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      justify-content: center;
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 20px;
-      box-shadow: 0 4px 14px rgba(15, 41, 107, 0.04);
+      border: 1.5px solid var(--black);
+      border-radius: 14px;
+      padding: 14px 20px;
+      min-height: 58px;
     }
 
-    .sys-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 12px;
+    .auto-label {
+      font-size: 15px;
       font-weight: 700;
-      letter-spacing: 0.6px;
-      background: var(--ok-bg);
-      color: var(--ok-color);
-    }
-
-    .sys-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--ok-color);
-      animation: pulseDot 1.4s infinite;
-    }
-
-    @keyframes pulseDot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(1.25); }
+      letter-spacing: 2px;
+      color: var(--black);
+      text-transform: uppercase;
+      text-align: center;
     }
 
     select.tile-select {
+      position: absolute;
+      right: 18px;
       font-family: 'Poppins', sans-serif;
       font-size: 13px;
       font-weight: 600;
-      color: var(--text-main);
-      padding: 8px 12px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border);
-      background: #fff;
+      color: var(--black);
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--black);
+      background: var(--surface);
       cursor: pointer;
+    }
+
+    select.tile-select:focus {
+      outline: none;
+      border-color: var(--blue);
     }
 
     /* Area Visual Inspeksi (Konveyor + Viewfinder) */
     .inspection-card {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
+      border: 1.5px solid var(--black);
+      border-radius: 18px;
       padding: 40px 24px;
-      box-shadow: 0 8px 24px rgba(15, 41, 107, 0.05);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -220,16 +205,15 @@
       right: 0;
       top: 50%;
       transform: translateY(-50%);
-      height: 10px;
+      height: 8px;
       background: repeating-linear-gradient(
         90deg,
-        #e2e8f0 0px,
-        #e2e8f0 18px,
-        #f8fafc 18px,
-        #f8fafc 32px
+        var(--border) 0px,
+        var(--border) 18px,
+        transparent 18px,
+        transparent 32px
       );
       z-index: 0;
-      opacity: 0.9;
       animation: trackMove 0.8s linear infinite;
     }
 
@@ -241,18 +225,18 @@
     .flow-arrow {
       position: relative;
       z-index: 2;
-      color: var(--blue-primary);
+      color: var(--blue);
       display: flex;
       align-items: center;
-      background: rgba(248, 250, 252, 0.92);
+      background: var(--surface);
       padding: 8px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
+      border-radius: 10px;
+      border: 1.5px solid var(--black);
       animation: arrowPulse 1.2s ease-in-out infinite;
     }
 
     .flow-arrow svg {
-      width: clamp(36px, 5vw, 64px);
+      width: clamp(36px, 5vw, 60px);
       height: auto;
     }
 
@@ -265,43 +249,41 @@
     .camera-frame {
       position: relative;
       z-index: 3;
-      width: clamp(230px, 34vw, 360px);
+      width: clamp(230px, 34vw, 350px);
       aspect-ratio: 1 / 1;
-      background: #0f172a;
-      border-radius: 22px;
+      background: var(--black);
+      border-radius: 20px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.16);
       overflow: hidden;
-      border: 3px solid var(--ok-color);
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      border: 3px solid var(--blue);
+      transition: border-color 0.25s ease;
     }
 
     .camera-frame.is-ok {
-      border-color: var(--ok-color);
+      border-color: var(--blue);
     }
 
     .camera-frame.is-ng {
-      border-color: var(--ng-color);
-      box-shadow: 0 0 0 6px rgba(220, 38, 38, 0.16), 0 16px 36px rgba(220, 38, 38, 0.2);
+      border-color: var(--black);
+      box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.14);
     }
 
     .sim-tile {
       position: absolute;
-      width: 132px;
-      height: 132px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
-      border: 2px solid #cbd5e1;
+      width: 130px;
+      height: 130px;
+      border-radius: 8px;
+      background: var(--blue-light);
+      border: 2.5px solid var(--blue);
       display: none;
       align-items: center;
       justify-content: center;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 800;
-      letter-spacing: 0.5px;
-      color: #334155;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
+      letter-spacing: 0.8px;
+      color: var(--blue-dark);
       z-index: 2;
     }
 
@@ -311,24 +293,24 @@
     }
 
     .sim-tile.defect {
-      border: 3px solid var(--ng-color);
-      background: linear-gradient(135deg, #fee2e2, #fecaca);
-      color: #991b1b;
+      border: 3px solid #ffffff;
+      background: var(--black-soft);
+      color: #ffffff;
     }
 
     @keyframes tilePass {
       0% { left: -150px; }
-      50% { left: calc(50% - 66px); }
+      50% { left: calc(50% - 65px); }
       100% { left: calc(100% + 20px); }
     }
 
     /* 4 Corner Brackets */
     .corner {
       position: absolute;
-      width: 40px;
-      height: 40px;
-      border: 6px solid rgba(255, 255, 255, 0.9);
-      border-radius: 6px;
+      width: 38px;
+      height: 38px;
+      border: 5px solid #ffffff;
+      border-radius: 5px;
       z-index: 4;
       pointer-events: none;
     }
@@ -342,17 +324,16 @@
       position: absolute;
       left: 18px;
       right: 18px;
-      height: 3px;
-      background: linear-gradient(90deg, transparent, #38bdf8, transparent);
+      height: 2.5px;
+      background: linear-gradient(90deg, transparent, #3b82f6, transparent);
       z-index: 4;
-      opacity: 0.9;
       animation: beamSweep 1.8s ease-in-out infinite;
       pointer-events: none;
     }
 
     @keyframes beamSweep {
       0% { top: 22px; }
-      50% { top: calc(100% - 25px); }
+      50% { top: calc(100% - 24px); }
       100% { top: 22px; }
     }
 
@@ -362,13 +343,13 @@
       left: 50%;
       transform: translateX(-50%);
       z-index: 5;
-      background: rgba(15, 23, 42, 0.78);
-      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
       font-size: 10px;
       font-weight: 600;
-      letter-spacing: 0.8px;
+      letter-spacing: 1px;
       padding: 3px 10px;
-      border-radius: 999px;
+      border-radius: 6px;
       white-space: nowrap;
     }
 
@@ -376,14 +357,13 @@
     .status-bar {
       width: 100%;
       background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
+      border: 1.5px solid var(--black);
+      border-radius: 16px;
       padding: 22px 24px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 16px;
       align-items: center;
-      box-shadow: 0 6px 20px rgba(15, 41, 107, 0.04);
     }
 
     .info-item {
@@ -398,14 +378,14 @@
       font-size: 11px;
       font-weight: 600;
       letter-spacing: 1px;
-      color: var(--text-muted);
+      color: #4b5563;
       text-transform: uppercase;
     }
 
     .info-value {
       font-size: clamp(16px, 1.8vw, 22px);
       font-weight: 700;
-      color: var(--text-main);
+      color: var(--black);
     }
 
     .status-with-bell {
@@ -417,30 +397,33 @@
 
     .badge-status {
       padding: 5px 18px;
-      border-radius: 999px;
+      border-radius: 8px;
       font-size: clamp(15px, 1.6vw, 19px);
       font-weight: 800;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.6px;
+      border: 1.5px solid var(--black);
     }
 
     .badge-status.ok {
-      background-color: var(--ok-bg);
-      color: var(--ok-color);
+      background-color: var(--blue-light);
+      color: var(--blue);
+      border-color: var(--blue);
     }
 
     .badge-status.ng {
-      background-color: var(--ng-bg);
-      color: var(--ng-color);
+      background-color: var(--black);
+      color: #ffffff;
+      border-color: var(--black);
     }
 
     .bell-icon {
-      width: 30px;
-      height: 30px;
-      color: var(--text-main);
+      width: 28px;
+      height: 28px;
+      color: var(--blue);
     }
 
     .bell-icon.alarm-active {
-      color: var(--ng-color);
+      color: var(--black);
       animation: bellRing 0.5s ease-in-out infinite;
       transform-origin: top center;
     }
@@ -457,8 +440,8 @@
       text-align: center;
       padding: 16px 20px;
       font-size: 12px;
-      color: #94a3b8;
-      border-top: 1px solid var(--border);
+      color: #4b5563;
+      border-top: 1.5px solid var(--black);
       background-color: var(--surface);
     }
 
@@ -480,6 +463,15 @@
         padding: 18px 14px 32px;
       }
 
+      .top-bar {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      select.tile-select {
+        position: static;
+      }
+
       .conveyor-stage {
         gap: 10px;
       }
@@ -491,7 +483,7 @@
 
       .info-item:not(:last-child) {
         padding-bottom: 12px;
-        border-bottom: 1px solid #f1f5f9;
+        border-bottom: 1px solid #e5e7eb;
       }
     }
   </style>
@@ -524,12 +516,9 @@
   <!-- Main Content -->
   <main class="main-content">
 
-    <!-- Status Auto Live & Ukuran Tile -->
-    <section class="toolbar" aria-label="Status Sistem">
-      <span class="sys-pill">
-        <span class="sys-dot"></span>
-        <span>AUTO SCANNING</span>
-      </span>
+    <!-- AUTO SCANNING di Tengah (Hitam Polos, Tanpa Titik) -->
+    <section class="top-bar" aria-label="Status Sistem">
+      <span class="auto-label">AUTO SCANNING</span>
 
       <select class="tile-select" id="tileSizeSelect" aria-label="Pilih Ukuran Keramik">
         <option value="600 x 600 mm">600 x 600 mm</option>
@@ -551,7 +540,7 @@
         </div>
 
         <div class="camera-frame is-ok" id="cameraFrame">
-          <span class="cam-overlay-label">CAM-01 • LIVE</span>
+          <span class="cam-overlay-label">CAM-01</span>
           <div class="sim-tile" id="simTile">OK</div>
           <span class="corner tl"></span>
           <span class="corner tr"></span>
@@ -622,7 +611,7 @@
       tileSizeDisplay.textContent = tileSizeSelect.value;
     });
 
-    // Update Hasil Inspeksi
+    // Update Hasil Inspeksi Otomatis
     function runAutoInspection() {
       const isOk = Math.random() > 0.18;
       const status = isOk ? 'OK' : 'NG';
@@ -637,7 +626,7 @@
         cameraFrame.classList.remove('is-ng');
         cameraFrame.classList.add('is-ok');
         ceramicForm.textContent = 'NORMAL';
-        ceramicForm.style.color = '#0f172a';
+        ceramicForm.style.color = '#1d4ed8';
         statusBadge.textContent = 'OK';
         statusBadge.className = 'badge-status ok';
         bellIcon.classList.remove('alarm-active');
@@ -645,14 +634,13 @@
         cameraFrame.classList.remove('is-ok');
         cameraFrame.classList.add('is-ng');
         ceramicForm.textContent = 'UP NORMAL';
-        ceramicForm.style.color = '#dc2626';
+        ceramicForm.style.color = '#000000';
         statusBadge.textContent = 'NG';
         statusBadge.className = 'badge-status ng';
         bellIcon.classList.add('alarm-active');
       }
     }
 
-    // Jalan otomatis sejak halaman dibuka
     runAutoInspection();
     setInterval(runAutoInspection, 2400);
   </script>
